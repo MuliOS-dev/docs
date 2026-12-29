@@ -1,0 +1,109 @@
+# FAQ
+
+## Is MuliOS based on Arch or Ubuntu?
+
+This documentation library covers the Arch-based MuliOS edition. It uses Arch packages, pacman, systemd, Archiso, and GRUB. Other editions are not documented in this repository.
+
+## Does MuliOS use KDE Plasma?
+
+Current builds use COSMIC with Essential DE defaults and do not ship KDE Plasma, KWin, SDDM, or KDE applications. Some older README files and the website still mention KDE from earlier builds.
+
+## Does each profile have its own kernel?
+
+No. MuliOS builds one universal kernel. Profiles apply runtime settings, optional packages and services, and an optional sched_ext scheduler. The installer does not build or swap kernels.
+
+## How do I update MuliOS?
+
+Use both paths:
+
+```bash
+sudo mupdate update
+sudo pacman -Syu
+```
+
+MUpdate merges MuliOS-owned files. Pacman updates packages and the kernel. Reboot after a kernel, driver, or core library update.
+
+## Does MUpdate install packages or kernels?
+
+No. MUpdate is a file overlay. It does not install packages because `profile/packages.x86_64` includes live ISO packages as well as installed-system packages. Kernel updates come from packages.
+
+## What does `mupdate profile` do?
+
+It installs a profile ZIP archive from the update repository. These archives belong to the earlier per-profile kernel model. Runtime workload profiles use `mulios-profile`, not `mupdate update`.
+
+## How do I change my profile?
+
+```bash
+mulios-profile preview gaming
+sudo mulios-profile apply gaming
+```
+
+To set your own values:
+
+```bash
+sudo mulios-profile custom --set vm.swappiness=25
+sudo mulios-profile apply custom
+```
+
+## Why was one profile setting skipped?
+
+The key can be unavailable for several reasons: the running kernel lacks the required symbol, the CPU or hardware does not expose the sysfs interface or value, or another owner controls the sysctl key. Run `mulios-profile capabilities` or `mulios-profile doctor` to see the reason.
+
+## How do I undo a profile?
+
+```bash
+sudo mulios-profile reset
+```
+
+If a transaction failed and rollback did not finish, run:
+
+```bash
+sudo mulios-profile recover
+```
+
+## Is MShield an antivirus or a replacement for SELinux?
+
+No. MShield is an experimental ptrace control LSM. It does not scan files, block execution, label files, filter syscalls, or provide general mandatory access control. SELinux is compiled in the kernel configuration but is not selected, and no SELinux policy is shipped.
+
+The optional `mshield-av` helper runs on-demand ClamAV scans in userspace. It does not provide real-time protection.
+
+## How do I check if MShield is active?
+
+```bash
+cat /sys/kernel/security/lsm
+sudo journalctl -k -b | grep -i MShield
+mulios-profile doctor
+```
+
+`mshield` must appear in `/sys/kernel/security/lsm`. Compiling it is not enough.
+
+## Why does `mupdate update beta` fail?
+
+Beta updates work only on systems whose version ends in `-beta` or `-beta.N`. Stable and development builds cannot use the beta channel.
+
+## Why is my old MuliOS version unsupported?
+
+Older versions can reach end of support sooner because major architecture changes cannot be applied safely to them. Check the list in the [End of Support policy](../policies/eos.md).
+
+## Can I install offline?
+
+Yes. The installer copies the live system and configures the base desktop. Offline installs skip profile repository packages and log the `pacman -S --needed` command to run after first boot.
+
+## How do I dual-boot with another system?
+
+Use the installer's Install alongside existing systems mode. It needs at least 20 GiB of unallocated free space and an existing EFI System Partition. It keeps existing partitions, reuses the ESP, and adds MuliOS on a new root partition. GRUB uses os-prober and does not overwrite the existing fallback bootloader.
+
+## Can I use NVIDIA drivers?
+
+Yes, through the matching `linux-mulios-headers` package and DKMS. `nvidia-open` requires Turing or newer. Pascal and older GPUs need a compatible proprietary legacy driver branch.
+
+## Where are the logs?
+
+- Installer: `/var/log/mulios/install.log` and `/var/log/mulios/setup.log`
+- MUpdate: `/var/log/mupdate.log`
+- Kernel and MShield: `sudo journalctl -k -b`
+- Profile service: `journalctl -u mulios-profile -b`
+
+## Where are release notes?
+
+See [Release notes](../release-notes/README.md) in this library and `docs/release-notes/` in the MuliOS repository.

@@ -1,0 +1,49 @@
+# What MuliOS is
+
+MuliOS is an Arch-based Linux distribution for x86_64 computers. It combines Arch packages, a MuliOS package repository, a COSMIC desktop with MuliOS Essential defaults, a graphical installer, and tools for updates and system profiles.
+
+The current documentation covers the Arch edition. The installed system uses `pacman`, `systemd`, and GRUB. The ISO boots on UEFI and legacy BIOS systems.
+
+## Components
+
+| Component | Where it lives | What it does |
+| --- | --- | --- |
+| Installer | `/opt/mulios-installer` on the live ISO | Partitions a disk, copies the live system, creates the user, and sets up GRUB |
+| MUpdate | `/usr/local/bin/mupdate` | Merges changed files from the MuliOS repository into an installed system |
+| MuliOS Profiles | `/usr/bin/mulios-profile` | Applies validated runtime settings for a workload profile |
+| MuliOS Benchmark | `/usr/bin/mulios-benchmark` | Compares profile settings with repeated runs |
+| Kernel | `linux-mulios`, `linux-mulios-headers`, `linux-mulios-profiles` | Shared Linux 7.3.10 kernel, headers, and profile tooling |
+| MShield | Built into the MuliOS kernel | Experimental Linux Security Module for ptrace checks |
+| Desktop | COSMIC and Essential DE packages | Wayland desktop, panel, dock, greeter, portals, and defaults |
+| Settings | MuliOS pages in Settings and MuliOS Settings | Shows profile status, updates, hardware, and kernel options |
+| Task Manager | `mulios-taskmanager` | Shows CPU, memory, disk, network, GPU, and processes |
+
+## One kernel and runtime profiles
+
+MuliOS builds one universal kernel. Workload profiles do not swap kernels or kernel modules. Game, Code, AI, Study, Privacy, and Casual profiles change validated runtime sysctl and sysfs keys. The Custom profile applies user-chosen values from the same schema.
+
+Profiles can also declare repository packages, manual AUR packages, system services, optional package groups, and an optional sched_ext scheduler. Packages from an old profile are not removed automatically. The [profiles page](../system/profiles.md) describes these rules.
+
+## Current baseline
+
+- Kernel release: `7.3.10-MULIOS`, built from Linux `7.3.10` and the Arch `v7.3.10-arch1` patch.
+- Kernel packages: `linux-mulios 7.3.10.arch1-1`, `linux-mulios-headers`, `linux-mulios-profiles`.
+- Profile schema version: 1. State schema version: 1.
+- Desktop: COSMIC with Essential DE defaults. Current builds do not ship KDE Plasma.
+- MShield compiled policy baseline: `ptrace_scope=1`, `ptrace_read_scope=0`.
+- Package signing key fingerprint: `DAEF5597D2F235AF71C1E7F9506ED34B83A7B065`.
+- Example current version string: `26.12.29-stable`.
+
+## Update model
+
+`mupdate update` compares `profile/airootfs` in the MuliOS repository with the installed filesystem and merges changed files. It protects machine state, creates backups, and never deletes files. It does not install packages. Package and kernel updates use `pacman` or the package workflow.
+
+The separate `mupdate profile` command installs profile ZIP archives from the update repository. Those archives are kernel and software bundles for the older per-profile model. They are not the runtime workload profiles managed by `mulios-profile`.
+
+The update repository also holds the [End of Support policy](../policies/eos.md).
+
+## Next steps
+
+- New install: [Install MuliOS](install.md).
+- Existing install: [Update an installed system](updates.md).
+- Development: [Repository map](../development/repository-map.md).
