@@ -29,7 +29,7 @@ Also test with `tests/test_system_features.py` as described by the installer tes
 2. Run `bash -n` and `shellcheck` on `scripts/*.sh`, `profile/airootfs/usr/local/bin/mupdate`, and `profile/airootfs/opt/mulios-installer/mupdate`.
 3. Run `python -m compileall` on installer, changelog and policy engine Python sources.
 4. Run `tests/test_system_policy.py` with `PYTHONPATH=profile/airootfs/usr/lib`.
-5. Run `bash scripts/test-mupdate.sh` for discovery, migration assessment, channel isolation, EoS enforcement, self-update, Essential checksum failure and rollback.
+5. Run `bash scripts/test-mupdate.sh` for eligibility checks and states, channel and metadata isolation, EoS enforcement, self-update signatures and failures, Essential channel and checksum checks, transactional recovery (including incomplete recovery), interrupted journals, Btrfs status and rollback.
 6. Run `python3 scripts/check-markdown-links.py .`.
 7. Run `bash scripts/test.sh`.
 
@@ -38,8 +38,8 @@ Also test with `tests/test_system_features.py` as described by the installer tes
 From the Essential repository:
 
 ```bash
-cargo check -p cosmic-settings --manifest-path build/cosmic-settings-src/Cargo.toml
-cargo test -p cosmic-settings mupdate::tests
+cargo check --offline --manifest-path build/cosmic-settings-src/cosmic-settings/Cargo.toml
+cargo test --offline --manifest-path build/cosmic-settings-src/cosmic-settings/Cargo.toml --bin cosmic-settings
 python3 scripts/generate-release-manifest.py --help
 ```
 
@@ -112,7 +112,7 @@ For an ISO build, boot in QEMU with UEFI and BIOS modes. Check:
 - Installer erase-disk and dual-boot layouts.
 - Installed system boot to cosmic-greeter, login to Essential DE, logout, and reboot.
 - User settings persistence, services, portals, and software rendering fallback.
-- MUpdate check, dry run, apply, migration assessment outcomes, self-update, EoS block and rollback.
+- MUpdate check, dry run, apply, eligibility outcomes, transaction recovery and incomplete recovery reporting, self-update signature failures, EoS block and rollback.
 - Essential Desktop release install and checksum failure.
 - `mulios-profile` apply, status, doctor, reset, and recovery.
 - MShield active list and boot logs.

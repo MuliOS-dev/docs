@@ -37,7 +37,11 @@ Applications use `sudo mupdate apps update` or pacman. AUR packages stay user-co
 
 ## Does MUpdate install packages or kernels?
 
-Yes, through pacman. MUpdate validates release metadata and migration compatibility before a release update. For rolling updates it merges MuliOS-owned files only. It never removes, replaces or changes AUR packages.
+Yes, through pacman. MUpdate validates release metadata, channels and migration compatibility before a release update. A declared desktop or kernel migration must include its package; empty package lists cannot claim a migration. For rolling updates it merges MuliOS-owned files only. It never removes, replaces or changes AUR packages.
+
+## How does MUpdate recover a failed update?
+
+Before changing packages or files, MUpdate creates and verifies a recovery point with package baseline, `/boot`, `/efi` when present, policy state and file backups. A failed transaction restores those components. A Btrfs snapshot is retained for manual full-root recovery only and is not restored automatically. If a package version is not in the pacman cache or another component cannot be restored, the journal reports `recovery-incomplete` and the command exits with code 7. Exit code 6 means automatic recovery restored all components.
 
 ## What does `mupdate profile` do?
 
@@ -91,7 +95,7 @@ mulios-profile doctor
 
 ## Why does `mupdate update beta` fail?
 
-Beta updates work only on systems whose version ends in `-beta` or `-beta.N`. Stable and development builds cannot use the beta channel. MUpdate selects the beta branch automatically for beta versions and refuses a mismatch between the version suffix and the selected branch.
+Beta updates work only on systems whose version ends in `-beta` or `-beta.N`. Stable and development builds cannot use the beta channel. MUpdate selects `main` for stable, `beta` for beta and `dev` for development, and refuses a mismatch between the version suffix, release metadata channel and selected branch. A mismatch is an error, not a fallback.
 
 ## Why is my old MuliOS version unsupported?
 

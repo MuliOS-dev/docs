@@ -1,6 +1,6 @@
 # Update an installed system
 
-MuliOS uses a hybrid update model with four independent layers. One layer does not block the others.
+MuliOS uses a hybrid update model with independent layers.
 
 | Layer | Command or source | What it updates |
 | --- | --- | --- |
@@ -18,44 +18,51 @@ mupdate check
 mupdate status --json --online
 ```
 
-`mupdate check` checks official MuliOS releases first, selects the release for the installed channel, reads target release metadata and produces a migration assessment. `mupdate status --online` shows the same information in status form. Settings uses `mupdate status --json --online` to display real state.
+`mupdate check` selects the release for the installed channel, reads target release metadata and produces a structured assessment. `mupdate status --online` shows the same state. Settings uses `mupdate status --json --online` and displays only backend state.
 
 ## Apply a MuliOS system update
-
-Preview and apply:
 
 ```bash
 sudo mupdate update --dry-run
 sudo mupdate update
 ```
 
-MUpdate first checks official releases at `MuliOS-dev/MuliOS/releases`. A stable system accepts only stable releases, a beta system accepts only beta releases, and a development system uses `main`. Stable and beta metadata are never mixed.
+MUpdate uses these channel rules:
 
-If a newer applicable release exists, MUpdate validates the desktop transition, kernel transition, bootloader, initramfs tools, packages, Essential compatibility and System Policy Engine state. The assessment result is one of `safe`, `requires_intervention`, `cannot_safe` or `up_to_date`.
+- Stable systems use `stable` releases and the `main` rolling branch.
+- Beta systems use `beta` releases and the `beta` branch.
+- Development systems use `dev` releases and the `dev` branch.
 
-- `safe`: MUpdate shows the plan and asks for confirmation. Major migrations also require backup confirmation.
+Version suffix, release tag, target metadata `version` and `channel`, and the rolling branch must agree. A mismatch fails instead of mixing channels. A development system does not fall back to `main`.
+
+MUpdate validates architecture, filesystem, desktop transition, kernel transition, bootloader configuration and entries, fstab, initramfs hooks and presets, root and `/boot`/EFI space, package availability, refreshed pacman database and package preflight, Essential compatibility, System Policy Engine compatibility, utilities, `/home` access, and backup state. The result is one of `safe`, `requires_intervention`, `cannot_safe`, `up_to_date` or `unknown`.
+
+- `safe`: all required checks passed and a plan exists. MUpdate shows the plan and requires backup confirmation.
 - `requires_intervention`: MUpdate lists the exact action before the migration can continue.
-- `cannot_safe`: MUpdate refuses the migration and explains why.
-- `up_to_date`: MUpdate uses rolling changes from the channel branch instead.
+- `cannot_safe`: MUpdate refuses an unsupported transition.
+- `unknown`: MUpdate cannot establish eligibility and blocks updates.
+- `up_to_date`: no newer release applies; MUpdate may apply rolling channel changes.
 
-For a major migration, confirm that a backup exists with `--ack-backup` or answer the interactive prompt. The `-y` flag does not bypass backup confirmation. MUpdate lists what changes, what is preserved, known risks and required actions before it writes anything.
+For a release transaction, confirm a backup with `--ack-backup` or answer the interactive prompt. `-y` does not bypass the confirmation. MUpdate checks free space, refreshes the package database, preflights packages, creates and verifies a recovery point, installs packages, syncs files, updates `/etc/os-release`, reconciles policy, regenerates initramfs and the bootloader, verifies the result, and writes history.
 
-Personal files under `/home`, user accounts, SSH keys, network configuration and user-created files are preserved. `/etc` uses explicit ownership rules rather than blanket replacement. Machine state and protected paths are skipped.
+If a transaction fails, MUpdate restores managed files, package changes, policy state, `/boot` and `/efi` when available, then records `rolled-back` or `recovery-incomplete`. It exits with code 6 for restored failures and 7 when automatic recovery is incomplete. It never claims full recovery when only files were restored.
 
-If no newer release applies, MUpdate compares the channel branch with the installed system and applies changed files. It backs up changed files, creates a Btrfs snapshot when the root filesystem supports it, writes a journal, applies the plan and verifies the result. A failed verification restores files and keeps the journal for inspection.
+Rolling changes from the channel branch use the same journal and recovery point model. File changes are backed up and verified before writing. MUpdate does not delete user files or overwrite protected machine state.
 
-MUpdate updates `/usr/local/bin/mupdate` last. A separate self-update is available when a GitHub release is published in `MuliOS-dev/update`:
+Personal files under `/home`, user accounts, SSH keys, network configuration and user-created files are preserved. `/etc` is split by explicit ownership rules.
+
+## Self-update
 
 ```bash
 sudo mupdate self-update --dry-run
 sudo mupdate self-update
 ```
 
-Self-update checks that the newest release tag and line 5 of the canonical MuliOS script agree. It verifies checksums and signatures when present and restores the previous script when verification fails.
+Self-update accepts stable `aX.Y.Z` MUpdate releases only, on every MuliOS channel. It requires a valid signature from the pinned key embedded in MUpdate (`A48074E1AFFC75536F980B9B71702B7181A52606`), `gpg`, matching canonical and downloaded versions, SHA-256 verification, and shell syntax validation. Missing or invalid signatures, missing GPG, expired or revoked keys, checksum failures and malicious scripts fail closed. The previous executable is restored if replacement fails. See [MUpdate](../tools/mupdate.md) and key rotation in `MuliOS-dev/update/KEYS.md`.
 
 ## Update Essential Desktop independently
 
-Essential Desktop releases are published on GitHub Releases in `MuliOS-dev/Essential`. Each release has `essential-release.json`, Arch packages and optional signatures. Essential updates can be installed between MuliOS releases.
+Essential Desktop releases are published on GitHub Releases in `MuliOS-dev/Essential`. Each release contains `essential-release.json` with a `channel` field. MUpdate accepts only a manifest whose channel equals the installed MuliOS channel: a stable host never receives a beta or dev Essential release, and a beta or dev host never receives a stable one. Mismatched manifests are rejected with the expected channel in the error.
 
 ```bash
 mupdate essential check
@@ -63,7 +70,7 @@ sudo mupdate essential update --dry-run
 sudo mupdate essential update
 ```
 
-MUpdate checks the manifest, `min_mulios_version` and `min_mupdate_version`, verifies every package checksum and signature when present, and installs the packages with `pacman -U`. A checksum failure stops before pacman runs. A system that does not meet the minimum versions cannot install the release.
+MUpdate validates every package filename, SHA-256 and optional signature, then installs packages with `pacman -U`. A checksum failure stops before pacman runs.
 
 ## Update applications and AUR
 
@@ -72,7 +79,7 @@ mupdate apps
 sudo mupdate apps update
 ```
 
-Repository application packages are updated through pacman. AUR and foreign packages are listed for visibility only. MUpdate never removes, replaces or edits them. Update AUR packages yourself with your chosen AUR helper or pacman build tools.
+Repository application packages are updated through pacman. AUR and foreign packages are listed for visibility only. MUpdate never removes, replaces or edits them.
 
 ## Runtime profiles
 
@@ -86,7 +93,7 @@ See [mulios-profile](../tools/mulios-profile.md).
 
 ## End of Support policy
 
-MUpdate fetches the unsupported version list from `MuliOS-dev/update/EoS_Policy`. An unsupported installation cannot run updates. MUpdate exits with code 2 and points to the reinstall steps. Read [End of Support policy](../policies/eos.md).
+MUpdate fetches the unsupported version list from `MuliOS-dev/update/EoS_Policy`. An unsupported installation cannot run updates. MUpdate exits with code 2 and points to reinstall steps. Read [End of Support policy](../policies/eos.md).
 
 ## Related pages
 

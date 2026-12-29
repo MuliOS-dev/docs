@@ -74,7 +74,7 @@ Check in a VM:
 - The installed system boots to cosmic-greeter and starts Essential DE after login.
 - Logout, reboot, settings persistence, services, and portals work.
 - MUpdate status, check, dry run and apply work. Test safe, blocked and intervention cases.
-- MUpdate self-update verifies a published release and rejects a mismatch.
+- MUpdate self-update verifies a signed published release with the pinned key and rejects version, channel or signature mismatches. The release workflow refuses to publish without the signing secret and all four assets.
 - EoS policy blocks an unsupported host.
 - Essential Desktop release install verifies checksum and compatibility.
 - `mulios-policy status`, plan, apply, verify and rollback work.

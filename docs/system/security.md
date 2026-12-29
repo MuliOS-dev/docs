@@ -77,6 +77,19 @@ MuliOS Signing Key <signing@mulios.dev>
 
 `scripts/refresh-local-repo.sh` signs `mulios.db` with `repo-add --sign --key`. Kernel, header, and profile package archives have detached `.sig` files. MUpdate verifies downloaded files against Git blob hashes from the MuliOS repository. It refuses to create a backup or overwrite a file when backup creation fails.
 
+### MUpdate release trust
+
+MUpdate self-updates use a pinned public signing key embedded in the script and stored in `MuliOS-dev/update/keys/mupdate-signing-key.asc`:
+
+```text
+A48074E1AFFC75536F980B9B71702B7181A52606
+MuliOS Release Signing <release@mulios.dev>
+```
+
+The trust anchor is not downloaded from the release being verified. Production self-update requires a valid signature from this key, `gpg`, SHA-256 verification, canonical/downloaded version agreement, syntax validation and safe permissions. Missing signature assets, missing GPG, untrusted, invalid, expired or revoked keys, checksum mismatches and malicious scripts fail closed; MUpdate never falls back to checksum-only verification. MUpdate self-update accepts stable `aX.Y.Z` releases only on every channel. Key rotation and recovery are documented in `MuliOS-dev/update/KEYS.md`.
+
+MuliOS release and Essential release channel selection is isolated: release tags, metadata version/channel and rolling branches must match the installed stable, beta or dev channel. Essential manifests must match the installed MuliOS channel.
+
 ## Reporting a vulnerability
 
 Do not publish exploit details in a public issue before maintainers can investigate. Use GitHub private vulnerability reporting on the affected repository when enabled, or contact a maintainer through a private channel.

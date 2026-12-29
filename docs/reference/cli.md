@@ -15,7 +15,7 @@ This page lists the main MuliOS command-line tools and their options.
 | `sudo mupdate essential update [--dry-run]` | Install an Essential Desktop release |
 | `mupdate apps` | Show application and AUR package state |
 | `sudo mupdate apps update [--dry-run]` | Update repository application packages |
-| `sudo mupdate rollback [journal-id] [-y]` | Restore backed-up files from a journal |
+| `sudo mupdate rollback [journal-id] [-y]` | Recover a transaction from its journal and verified recovery point |
 | `sudo mupdate profile` | List and install legacy profile ZIP archives |
 | `sudo mupdate profile <name>` | Install a named legacy profile ZIP |
 | `mupdate --version` | Print the version from line 5 |

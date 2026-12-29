@@ -88,8 +88,10 @@ Important file and directory locations for MuliOS.
 | `/var/lib/mupdate/assessment.json` | Last release assessment |
 | `/var/lib/mupdate/policy-check.json` | Cached online EoS policy check |
 | `/var/lib/mupdate/backups/` | File backup archives |
-| `/var/lib/mupdate/snapshots/` | Btrfs snapshots from release migrations |
-| `/var/lib/mupdate/journals/` | Per-update file journals |
+| `/var/lib/mupdate/recovery/<id>/` | Boot, EFI, policy and package recovery artifacts per transaction |
+| `/var/lib/mupdate/verified-backups/<host-version>.json` | Marker written only after a recovery point is verified |
+| `/var/lib/mupdate/snapshots/` | Btrfs snapshots for manual full-root recovery when supported |
+| `/var/lib/mupdate/journals/` | Transaction journals, schema version 2, with recovery results |
 | `/var/lib/mupdate/history.jsonl` | Update history |
 | `/var/lib/mupdate/last-backup` | Time of the last backup |
 | `/var/lib/mupdate/last-error` | Last recorded error |
@@ -150,6 +152,9 @@ MUpdate skips files outside `profile/airootfs/`. New files default to non-execut
 | `/var/lib/mulios-policy/journals/` | Policy apply journals |
 | `/etc/sysctl.d/90-mulios-policy.conf` | Managed policy sysctl file |
 | `/etc/mulios/desktop` | Essential Desktop integration marker |
+| `/etc/mulios/policy/cpu-governor` | Persistent managed CPU governor value |
+| `/etc/systemd/system/mulios-policy-governor.service` | Oneshot governor restore unit |
+| `/etc/systemd/system/multi-user.target.wants/mulios-policy-governor.service` | Enablement link for the governor unit |
 
 ## Related pages
 

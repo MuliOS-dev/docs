@@ -33,25 +33,29 @@ The binary name `cosmic-settings` and app ID `com.system76.CosmicSettings` stay 
 
 The page runs `mupdate status --json --online` and shows real backend state:
 
-- Installed and latest MUpdate version, update availability, and release consistency with the canonical script.
+- Installed and latest MUpdate version, update availability, consistency with the canonical script, and stable-only self-update policy.
 - Installed MuliOS version, release channel, latest release, latest applicable release, system update availability and eligibility.
 - Migration assessment: outcome, target version, migration type, desktop and kernel transitions, reasons, required actions, changes, preserved data, risks and release metadata source.
-- Essential Desktop installed and available versions, compatibility and update state.
+- Structured eligibility checks (`checks`) with id, status, required flag and detail, plus package preflight, bootloader, fstab, initramfs and kernel detail.
+- Backup state: whether a recovery point is required or verified, recovery method, guarantees, limitations, and last transaction/journal status.
+- Essential Desktop installed and available versions, channel compatibility, update state and rejection reason.
 - Application update count and list, plus AUR package count and read-only status.
 - Last sync, update history, backup method, backup directory, snapshots, recovery limits and journals.
 - Log file, last error, recent log lines and current errors.
 - System Policy Engine state when `mulios-policy` is installed.
 - End of Support state, policy source, last check time, policy URL and unsupported list.
 
-The update button stays disabled when MUpdate blocks the update, when the migration assessment is not `safe`, when eligibility is unknown, or when a required backup is not confirmed. For a major migration, the page shows a backup confirmation control. The button runs `pkexec /usr/local/bin/mupdate update -y [--ack-backup]` and streams output into the page.
+The update button stays disabled unless the backend established a `safe` assessment with every required check passing, or `up_to_date` for rolling updates. The page never assumes safe from metadata alone. It blocks `requires_intervention`, `cannot_safe`, `unsupported`, `unknown`, a missing or unsupported status schema, an unavailable EoS policy and a channel mismatch. For a migration that needs backup confirmation, the page shows a backup confirmation control and blocks until confirmed or a verified recovery point exists. The button runs `pkexec /usr/local/bin/mupdate update -y [--ack-backup]` and streams output. Exit codes are shown distinctly: 3 requires intervention, 4 refused unsafe migration, 5 unverifiable eligibility, 6 transaction failed and recovery restored components, and 7 recovery incomplete.
 
 ### MuliOS Profiles page
 
-The page uses the real `mulios-profile` command through the shared backend. Profiles appear as compact buttons in rows, and details are split into Overview and Advanced tabs to reduce scrolling. Overview shows the profile description, settings, packages, services, scheduler and warnings. Advanced shows optional groups, unavailable keys, conflicts and runtime differences. Dry run and apply call the real backend and show the output.
+The Profiles page is always discoverable in the sidebar, even when `mulios-profile` was missing at startup. It uses the real `mulios-profile` command through the shared backend. When the backend is missing, the page shows an unavailable state that explains the problem and provides a Retry button that reruns discovery. It does not hide the page based on startup-time detection.
+
+Profiles appear as compact buttons in rows, and details are split into Overview and Advanced tabs to reduce scrolling. Overview shows the profile description, settings, packages, services, scheduler and warnings. Advanced shows optional groups, unavailable keys, conflicts and runtime differences. Dry run and apply call the real backend and show the output.
 
 ### MuliOS Information page
 
-The page shows OS release information, MuliOS version, current branch, contributors and affiliated third party projects. Contributor roles are:
+The page shows OS release information, MuliOS version, current branch, contributors and affiliated third party projects. Backend errors are shown with useful detail and distinguish a missing MUpdate executable, a missing helper, a failed command with exit code, an invalid response, and an unavailable service. Error text is sanitized, shortened and redacts secret-like values. Contributor roles are:
 
 - `jxstaboy`: Lead, Main Developer.
 - `nevskydev`: Head Developer, Manager.
