@@ -6,7 +6,11 @@ This documentation library covers the Arch-based MuliOS edition. It uses Arch pa
 
 ## Does MuliOS use KDE Plasma?
 
-Current builds use COSMIC with Essential DE defaults and do not ship KDE Plasma, KWin, SDDM, or KDE applications. Some older README files and the website still mention KDE from earlier builds.
+No. Current builds use Essential DE, MuliOS's fork of COSMIC, and do not ship KDE Plasma, KWin, SDDM, or KDE applications. Some older README files and the website still mention KDE from earlier builds.
+
+## What is Essential DE?
+
+Essential DE is MuliOS's fork of COSMIC. It is the desktop environment shipped in MuliOS and provides the compositor, session, panel, launcher, dock, apps, applets, Settings, icons, wallpapers, and MuliOS defaults.
 
 ## Does each profile have its own kernel?
 

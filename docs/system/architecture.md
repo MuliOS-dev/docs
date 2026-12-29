@@ -14,7 +14,7 @@ MuliOS local packages (cosmic-settings, essential-de, vitrine, linux-mulios*)
 Archiso profile (profiledef.sh, packages.x86_64, pacman.conf.in, airootfs/)
         |
         v
-MuliOS ISO (live COSMIC session plus MuliOS Installer)
+MuliOS ISO (live Essential DE session plus MuliOS Installer)
         |
         v
 Installed MuliOS system
@@ -26,7 +26,7 @@ The ISO installs packages from official Arch repositories and from the local rep
 
 The local repository holds these package names:
 
-- `cosmic-settings`: COSMIC Settings with MuliOS pages and defaults.
+- `cosmic-settings`: Essential DE Settings, MuliOS's fork of COSMIC Settings, with MuliOS pages and defaults.
 - `essential-de`: MuliOS icons, wallpapers, panel and dock defaults, theme overrides, and service setup.
 - `vitrine`: MuliOS application store package.
 - `linux-mulios`: universal MuliOS kernel and modules.
@@ -64,13 +64,13 @@ The overlay provides the installer, MUpdate, MuliOS session helpers, polkit rule
 
 ## Desktop stack
 
-The desktop is COSMIC with Essential DE defaults. COSMIC provides the compositor, session, panel, launcher, settings, and applets. Essential DE provides the MuliOS 27 icon theme, six wallpapers, frost defaults, panel and dock layout, and desktop defaults.
+The desktop is Essential DE, MuliOS's fork of COSMIC. Essential DE provides the compositor, session, panel, launcher, Settings, and applets. It also ships the MuliOS 27 icon theme, six wallpapers, frost defaults, panel and dock layout, and desktop defaults.
 
 The current image does not include KDE Plasma, KWin, SDDM, or KDE applications. See [Desktop](desktop.md).
 
 ## Installer and profiles
 
-The installer is a native PySide6 application under `profile/airootfs/opt/mulios-installer/`. It installs directly to the selected disk. It uses the fixed COSMIC with Essential DE desktop and GRUB, handles both erase-disk and dual-boot layouts, copies the live system, configures the user and login, enables services, and installs target profile packages when the network is available.
+The installer is a native PySide6 application under `profile/airootfs/opt/mulios-installer/`. It installs directly to the selected disk. It uses the fixed Essential DE desktop and GRUB, handles both erase-disk and dual-boot layouts, copies the live system, configures the user and login, enables services, and installs target profile packages when the network is available.
 
 Workload profiles use one universal kernel. `mulios-profile` reads `/usr/share/mulios-profile/profile-schema.json` and applies validated runtime sysctl and sysfs settings. The installer writes pending target profile state and enables `mulios-profile.service`. On first boot, the service applies the profile with `--boot` and captures a baseline on the installed system. See [Profiles](profiles.md).
 

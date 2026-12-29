@@ -20,7 +20,7 @@ The latest release notes mark the C++/QML Settings build `UNTESTED` in that rele
 
 ## Essential DE Settings pages
 
-The `cosmic-settings` package from Essential DE keeps the COSMIC Settings pages and adds:
+Essential DE is MuliOS's fork of COSMIC. Its `cosmic-settings` package keeps the COSMIC Settings pages and adds:
 
 - System Update, backed by MUpdate.
 - MuliOS Profiles.

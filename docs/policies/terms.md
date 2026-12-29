@@ -14,6 +14,7 @@ Known repository licence statements:
 - The update repository README states GPL-3.0.
 - Mosaic states that its licence will be specified in its `LICENSE` file.
 - `mulios-settings` is a fork of KDE System Settings. Upstream and repository licence files apply.
+- Essential DE is MuliOS's fork of COSMIC. Upstream and repository licence files apply.
 
 Nothing on this page grants rights beyond those licences.
 

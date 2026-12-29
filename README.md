@@ -28,7 +28,7 @@ This repository holds the documentation for MuliOS, its Arch-based edition, rela
 | Page | Contents |
 | --- | --- |
 | [Architecture](docs/system/architecture.md) | How packages, the Archiso profile, and the overlay fit together |
-| [Desktop](docs/system/desktop.md) | COSMIC, Essential DE, login, portals, and services |
+| [Desktop](docs/system/desktop.md) | Essential DE (COSMIC fork), login, portals, and services |
 | [Kernel](docs/system/kernel.md) | Linux 7.3.10-MULIOS, packages, configuration, and limits |
 | [Profiles](docs/system/profiles.md) | Workload profiles, schema, packages, schedulers, and state |
 | [Security](docs/system/security.md) | MShield, LSM order, privacy settings, and security limits |
@@ -85,8 +85,7 @@ This repository holds the documentation for MuliOS, its Arch-based edition, rela
 ### Release notes
 
 - [Release notes index](docs/release-notes/README.md)
-- [26.12.29-stable](docs/release-notes/26.12.29-stable.md)
-- [26.12.20-stable](docs/release-notes/26.12.20-stable.md)
+- [27.XX.XX-stable](docs/release-notes/27.XX.XX-stable.md)
 - [26.12.06-stable](docs/release-notes/26.12.06-stable.md)
 
 ## Projects

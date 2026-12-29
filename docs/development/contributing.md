@@ -7,7 +7,7 @@ Contributions can be bug fixes, packaging changes, installer work, profile engin
 - Check open issues and pull requests to avoid duplicate work.
 - Open an issue before large changes such as new tools, installer rewrites, package layout changes, or kernel configuration changes.
 - Build and test the affected component locally.
-- Do not add KDE Plasma, KWin, SDDM, or KDE applications to the current COSMIC desktop stack.
+- Do not add KDE Plasma, KWin, SDDM, or KDE applications to the current Essential DE desktop stack.
 - Do not weaken tests to hide a failure. Fix the cause or adjust a test only when the requirement changed.
 
 ## Branches and commits

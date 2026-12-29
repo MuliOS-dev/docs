@@ -10,7 +10,7 @@ From the MuliOS repository:
 bash scripts/test.sh
 ```
 
-`scripts/test.sh` validates profile files and permissions, absence of KDE artifacts, local package archives, greetd login configuration, COSMIC and MuliOS defaults, portals, service enablement, MUpdate and installer contracts, Python and shell syntax, desktop entries, and overlay references. Use `bash scripts/test.sh --clean` to remove generated build directories.
+`scripts/test.sh` validates profile files and permissions, absence of KDE artifacts, local package archives, greetd login configuration, Essential DE and MuliOS defaults, portals, service enablement, MUpdate and installer contracts, Python and shell syntax, desktop entries, and overlay references. Use `bash scripts/test.sh --clean` to remove generated build directories.
 
 Installer tests:
 
@@ -93,10 +93,10 @@ These tests cover policy parsing, read-scope defaults, configuration validation,
 
 For an ISO build, boot in QEMU with UEFI and BIOS modes. Check:
 
-- Live COSMIC session with MuliOS defaults and no KDE packages.
+- Live Essential DE session with MuliOS defaults and no KDE packages.
 - Plymouth boot display.
 - Installer erase-disk and dual-boot layouts.
-- Installed system boot to cosmic-greeter, login, logout, and reboot.
+- Installed system boot to cosmic-greeter, login to Essential DE, logout, and reboot.
 - User settings persistence, services, portals, and software rendering fallback.
 - MUpdate dry run and apply.
 - `mulios-profile` apply, status, doctor, reset, and recovery.

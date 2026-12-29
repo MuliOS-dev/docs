@@ -18,7 +18,7 @@ MuliOS uses a native PySide6 installer under `/opt/mulios-installer/` on the liv
 
 Fixed choices:
 
-- Desktop: COSMIC with Essential DE (`essential`).
+- Desktop: Essential DE, MuliOS's fork of COSMIC (`essential`).
 - Bootloader: `grub`.
 - Root filesystems: `ext4`, `btrfs`, and `xfs`.
 
@@ -36,7 +36,7 @@ The installer needs root access. Installation output appears in the window and i
 
 Welcome, Language, Keyboard, Timezone, Network, Disk, Partitioning, Bootloader, Account, Desktop, Packages, Profile, Advanced, Summary, Install, Finished.
 
-The Desktop and Bootloader pages present the supported choices. Desktop is COSMIC with Essential DE. Bootloader is GRUB.
+The Desktop and Bootloader pages present the supported choices. Desktop is Essential DE. Bootloader is GRUB.
 
 ## Disk layout modes
 
@@ -70,11 +70,11 @@ The installer:
 
 - Copies the live system to the target and removes the live user.
 - Removes live installer and welcome files from the target.
-- Seeds the new user's COSMIC configuration from `/etc/skel`.
+- Seeds the new user's Essential DE configuration from `/etc/skel`.
 - Writes `/etc/greetd/cosmic-greeter.toml` without live autologin.
 - Initializes and populates the target Arch keyring before pacman runs.
 - Installs drivers matching detected GPU, Wi-Fi, and audio hardware when the network is available. Common drivers and firmware are already in the image for offline installs.
-- Verifies the COSMIC desktop packages are present.
+- Verifies the Essential DE desktop packages are present.
 - Enables `cosmic-greeter`, `NetworkManager`, `bluetooth`, `upower`, `power-profiles-daemon`, and `udisks2`.
 - Updates the desktop application database.
 - Installs and configures GRUB.

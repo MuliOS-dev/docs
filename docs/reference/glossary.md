@@ -5,6 +5,7 @@
 | Archiso | Arch Linux tooling and profile format for building bootable ISOs with `mkarchiso` |
 | Arch patch | The `v7.3.10-arch1` patch from Arch Linux applied to the upstream Linux kernel |
 | Baseline | Runtime values captured before the first profile apply, stored in `baseline.json` |
+| COSMIC | Upstream Wayland desktop environment from System76 that Essential DE forks |
 | BTF | BPF Type Format. Linux 7.3.10 requires `CONFIG_DEBUG_INFO_BTF=y` for `CONFIG_SCHED_CLASS_EXT` |
 | Compiled floor | The MShield policy values compiled into the kernel. Boot parameters cannot lower them |
 | DKMS | Dynamic Kernel Module Support. Builds out-of-tree modules such as NVIDIA drivers against the running kernel |
@@ -13,7 +14,7 @@
 | Effective scope | The MShield scope in force for the current boot after boot parameters apply |
 | EoS | End of Support. The policy and unsupported version list in `MuliOS-dev/update/EoS_Policy` |
 | ESP | EFI System Partition, used for UEFI boot files |
-| Essential DE | MuliOS package set for COSMIC defaults, icons, wallpapers, and services |
+| Essential DE | MuliOS's fork of COSMIC, the desktop environment shipped in MuliOS with its own defaults, icons, wallpapers, and Settings pages |
 | greetd | Login manager daemon used with cosmic-greeter |
 | LSM | Linux Security Module framework |
 | Mosaic | MuliOS application suite in development |

@@ -16,7 +16,7 @@ Replace `/dev/sdX` with the USB drive, not a partition such as `/dev/sdX1`.
 
 ## 2. Boot the ISO
 
-Boot the computer from the USB drive in UEFI or legacy BIOS mode. The ISO includes boot entries for both modes. The live image starts a COSMIC session for the `liveuser` account.
+Boot the computer from the USB drive in UEFI or legacy BIOS mode. The ISO includes boot entries for both modes. The live image starts an Essential DE session for the `liveuser` account.
 
 On the live desktop, open the MuliOS Installer shortcut. To start it from a terminal:
 
@@ -47,7 +47,7 @@ The pages run in this order:
 15. Install
 16. Finished
 
-Some choices are fixed. MuliOS installs the COSMIC desktop with Essential DE defaults and GRUB. The installer does not offer KDE Plasma or another bootloader.
+Some choices are fixed. MuliOS installs Essential DE (MuliOS's fork of COSMIC) and GRUB. The installer does not offer KDE Plasma or another bootloader.
 
 ### Disk modes
 
@@ -73,7 +73,7 @@ The Packages page sets extra packages for the target install. The Advanced page 
 
 ### Online and offline installs
 
-The installer copies the live system to the target. After the copy, it removes the live user and live installer files, seeds the new user's COSMIC settings from `/etc/skel`, writes a normal cosmic-greeter configuration without live autologin, and enables desktop services.
+The installer copies the live system to the target. After the copy, it removes the live user and live installer files, seeds the new user's Essential DE settings from `/etc/skel`, writes a normal cosmic-greeter configuration without live autologin, and enables desktop services.
 
 When the network is available, the installer installs profile repository packages inside the target chroot after the copy. When the install is offline, it logs the `pacman -S --needed` command to run after first boot.
 

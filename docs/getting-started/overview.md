@@ -1,6 +1,6 @@
 # What MuliOS is
 
-MuliOS is an Arch-based Linux distribution for x86_64 computers. It combines Arch packages, a MuliOS package repository, a COSMIC desktop with MuliOS Essential defaults, a graphical installer, and tools for updates and system profiles.
+MuliOS is an Arch-based Linux distribution for x86_64 computers. It combines Arch packages, a MuliOS package repository, Essential DE (MuliOS's fork of COSMIC), a graphical installer, and tools for updates and system profiles.
 
 The current documentation covers the Arch edition. The installed system uses `pacman`, `systemd`, and GRUB. The ISO boots on UEFI and legacy BIOS systems.
 
@@ -14,7 +14,7 @@ The current documentation covers the Arch edition. The installed system uses `pa
 | MuliOS Benchmark | `/usr/bin/mulios-benchmark` | Compares profile settings with repeated runs |
 | Kernel | `linux-mulios`, `linux-mulios-headers`, `linux-mulios-profiles` | Shared Linux 7.3.10 kernel, headers, and profile tooling |
 | MShield | Built into the MuliOS kernel | Experimental Linux Security Module for ptrace checks |
-| Desktop | COSMIC and Essential DE packages | Wayland desktop, panel, dock, greeter, portals, and defaults |
+| Desktop | Essential DE | MuliOS's fork of COSMIC: Wayland desktop, panel, dock, greeter, portals, and defaults |
 | Settings | MuliOS pages in Settings and MuliOS Settings | Shows profile status, updates, hardware, and kernel options |
 | Task Manager | `mulios-taskmanager` | Shows CPU, memory, disk, network, GPU, and processes |
 
@@ -29,7 +29,7 @@ Profiles can also declare repository packages, manual AUR packages, system servi
 - Kernel release: `7.3.10-MULIOS`, built from Linux `7.3.10` and the Arch `v7.3.10-arch1` patch.
 - Kernel packages: `linux-mulios 7.3.10.arch1-1`, `linux-mulios-headers`, `linux-mulios-profiles`.
 - Profile schema version: 1. State schema version: 1.
-- Desktop: COSMIC with Essential DE defaults. Current builds do not ship KDE Plasma.
+- Desktop: Essential DE, MuliOS's fork of COSMIC. Current builds do not ship KDE Plasma.
 - MShield compiled policy baseline: `ptrace_scope=1`, `ptrace_read_scope=0`.
 - Package signing key fingerprint: `DAEF5597D2F235AF71C1E7F9506ED34B83A7B065`.
 - Example current version string: `26.12.29-stable`.

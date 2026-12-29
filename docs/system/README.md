@@ -5,7 +5,7 @@ These pages describe how a MuliOS system is put together.
 | Page | Contents |
 | --- | --- |
 | [Architecture](architecture.md) | Package layers, Archiso profile, overlay, and build flow |
-| [Desktop](desktop.md) | COSMIC, Essential DE, login, portals, and services |
+| [Desktop](desktop.md) | Essential DE (COSMIC fork), login, portals, and services |
 | [Kernel](kernel.md) | Linux 7.3.10-MULIOS, packages, configuration, and limits |
 | [Profiles](profiles.md) | Runtime workload profiles, packages, schedulers, and state |
 | [Security](security.md) | MShield, LSM order, privacy settings, and security limits |

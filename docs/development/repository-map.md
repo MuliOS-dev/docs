@@ -97,7 +97,7 @@ Some files are copied into the distribution repository so the ISO can build and 
 | MShield policy or LSM source | `MShield/` upstream, then update the vendored snapshot in `kernel/vendor/mshield/` |
 | Installer UI or install logic | `MuliOS/profile/airootfs/opt/mulios-installer/` |
 | MUpdate merge behavior | `MuliOS/profile/airootfs/usr/local/bin/mupdate` and `/opt/mulios-installer/mupdate` |
-| Desktop defaults, icons, wallpapers | MuliOS Essential sources, exposed through `essential-de` and `cosmic-settings` packages |
+| Desktop defaults, icons, wallpapers | Essential DE (COSMIC fork) sources, exposed through `essential-de` and `cosmic-settings` packages |
 | ISO boot entries or overlay defaults | `MuliOS/profile/` |
 | Build and test scripts | `MuliOS/scripts/` |
 | MuliOS policies | `docs/policies/` and the source policy files in their repositories |

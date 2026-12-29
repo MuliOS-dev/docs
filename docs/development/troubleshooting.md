@@ -51,7 +51,7 @@ Checks:
 
 ## Boot and login problems
 
-Symptoms: ISO boots but live COSMIC does not start, or installed login fails.
+Symptoms: ISO boots but live Essential DE does not start, or installed login fails.
 
 Checks:
 

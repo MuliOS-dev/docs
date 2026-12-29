@@ -37,7 +37,7 @@ The script writes the version to `profile/version` and `/etc/os-release`. MUpdat
 
 Build or copy package archives into `profile/packages/`:
 
-- `cosmic-settings`, `essential-de`, and `vitrine` from the MuliOS Essential sources.
+- `cosmic-settings`, `essential-de`, and `vitrine` from the Essential DE sources. Essential DE is MuliOS's fork of COSMIC.
 - `linux-mulios`, `linux-mulios-headers`, and `linux-mulios-profiles` from the kernel repository.
 
 Refresh and sign the local repository:
@@ -67,11 +67,11 @@ The build must confirm that the staged profile, package set, and overlay compose
 
 Check in a VM:
 
-- Live COSMIC starts with MuliOS defaults and without KDE packages.
+- Live Essential DE starts with MuliOS defaults and without KDE packages.
 - Plymouth displays during boot.
 - Panel, launcher, settings, app launching, network, audio, notifications, tray, display and power controls, lock, session, file manager, and portals work.
 - The installer completes an erase-disk install and a dual-boot install where possible.
-- The installed system boots to cosmic-greeter and starts COSMIC after login.
+- The installed system boots to cosmic-greeter and starts Essential DE after login.
 - Logout, reboot, settings persistence, services, and portals work.
 - MUpdate dry run and apply work.
 - `mulios-profile` status, preview, apply, reset, and doctor work.

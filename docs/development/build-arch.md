@@ -68,14 +68,14 @@ qemu-system-x86_64 -enable-kvm -m 4096 -smp 4 \
   -cdrom output/MuliOS-26.12.29-stable-x86_64.iso
 ```
 
-Use software rendering to test COSMIC without a physical GPU. VM testing does not validate physical GPU drivers.
+Use software rendering to test Essential DE without a physical GPU. VM testing does not validate physical GPU drivers.
 
 Check in the live session:
 
-- COSMIC starts with MuliOS defaults and no KDE packages.
+- Essential DE starts with MuliOS defaults and no KDE packages.
 - Network, audio, Bluetooth, power, and removable device services work.
 - The installer completes an install to the virtual disk.
-- The installed system boots to cosmic-greeter and logs in to COSMIC.
+- The installed system boots to cosmic-greeter and logs in to Essential DE.
 - Logout, reboot, user settings persistence, services, and portals work.
 - MUpdate and profile commands work.
 

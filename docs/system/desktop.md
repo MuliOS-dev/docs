@@ -1,22 +1,22 @@
 # Desktop
 
-MuliOS uses a Wayland desktop built from COSMIC and MuliOS Essential DE. Current builds do not ship KDE Plasma, KWin, SDDM, or KDE applications.
+MuliOS uses Essential DE, MuliOS's fork of COSMIC. It provides a Wayland desktop with MuliOS defaults. Current builds do not ship KDE Plasma, KWin, SDDM, or KDE applications.
 
 ## Components
 
 | Layer | Component | Role |
 | --- | --- | --- |
-| Compositor | `cosmic-comp` | Wayland compositor started by `cosmic-session` |
-| Shell and apps | COSMIC | Panel, launcher, dock, settings, files, and applets |
+| Compositor | `cosmic-comp` | Essential DE Wayland compositor started by `cosmic-session` |
+| Shell and apps | Essential DE | Forked COSMIC panel, launcher, dock, Settings, files, and applets with MuliOS changes |
 | Defaults | Essential DE | Icons, wallpapers, theme defaults, panel and dock layout |
 | Login | cosmic-greeter and greetd | Live autologin and installed login screen |
 | Session | `cosmic-session` and `start-cosmic` | Starts the desktop session |
 | Portals | xdg-desktop-portal with cosmic and gtk backends | File chooser, screen cast, secrets, notifications, and settings |
 | Services | NetworkManager, PipeWire, WirePlumber, BlueZ, UPower, power-profiles-daemon, udisks2 | Network, audio, Bluetooth, power, and removable devices |
 
-## Essential DE defaults
+## What Essential DE provides
 
-Essential DE is a package set for COSMIC on Arch. It does not ship a compositor, second shell, fork, or scrolling layout. COSMIC Settings is packaged as `cosmic-settings` with the MuliOS pages added.
+Essential DE is MuliOS's fork of COSMIC. It is the desktop environment shipped in MuliOS and includes the compositor, session, panel, launcher, dock, apps, applets, Settings, and MuliOS defaults. The Settings app is packaged as `cosmic-settings` with the MuliOS pages added.
 
 Defaults for new users:
 
@@ -32,7 +32,7 @@ Defaults for new users:
 
 The binary name `cosmic-settings` and app ID `com.system76.CosmicSettings` match COSMIC so the session integration stays compatible.
 
-Default configuration lives under `/etc/skel/.config/cosmic/` and `/usr/local/share/cosmic/`. Wallpapers, icons, and theme bundles are installed by the Essential packages.
+Default configuration lives under `/etc/skel/.config/cosmic/` and `/usr/local/share/cosmic/`. Wallpapers, icons, and theme bundles are installed by the Essential DE packages.
 
 ## Login and session flow
 
@@ -46,10 +46,10 @@ Installed system:
 
 - The installer writes `/etc/greetd/cosmic-greeter.toml` without `initial_session`.
 - cosmic-greeter shows a login screen and starts `start-cosmic` after login.
-- The installer seeds the new user's COSMIC configuration from `/etc/skel`.
+- The installer seeds the new user's Essential DE configuration from `/etc/skel`.
 - The installer enables `cosmic-greeter` and the desktop services.
 
-## COSMIC session helpers
+## Essential DE session helpers
 
 The overlay provides wrappers in `/usr/local/bin/` for session integration. Examples include `cosmic-app-library`, `cosmic-comp`, `cosmic-launcher`, `cosmic-workspaces`, `mulios-live-session`, and `mulios-polkit-agent`. The wrappers set MuliOS defaults and start the expected COSMIC components.
 

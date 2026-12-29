@@ -142,7 +142,7 @@ After a profile installs a new kernel, reboot. MUpdate writes the installed arch
 
 These profile ZIPs use the earlier per-profile kernel model. Runtime workload profiles use `mulios-profile`; `mupdate update` does not manage them.
 
-The update repository README still mentions KDE theme sync and an older MUpdate version. The current overlay script version is `a1.0.9`, and the current MuliOS image uses COSMIC.
+The update repository README still mentions KDE theme sync and an older MUpdate version. The current overlay script version is `a1.0.9`, and the current MuliOS image uses Essential DE, MuliOS's fork of COSMIC.
 
 ## End of Support policy
 

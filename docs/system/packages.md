@@ -76,7 +76,7 @@ Pacman trust depends on the keyring and `SigLevel` configuration on the target s
 
 The distribution packages are built in their source repositories:
 
-- `cosmic-settings`, `essential-de`, and `vitrine` come from the MuliOS Essential sources.
+- `cosmic-settings`, `essential-de`, and `vitrine` come from the Essential DE sources. Essential DE is MuliOS's fork of COSMIC.
 - `linux-mulios`, `linux-mulios-headers`, and `linux-mulios-profiles` come from the kernel repository.
 
 Copy built `.pkg.tar.zst` archives into `profile/packages/`, then run `scripts/refresh-local-repo.sh`. The ISO build uses the local repository through the rendered `file://` URL in `pacman.conf`.

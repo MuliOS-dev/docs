@@ -22,7 +22,7 @@ The same file is the source of truth. If the list changes there, this page may l
 
 ## Reason for the policy
 
-The MuliOS README states that older versions can reach end of support sooner than newer builds. Major architecture changes cannot be applied safely to older versions. Examples include the move from per-profile kernels to one universal kernel and the move from KDE Plasma to COSMIC with Essential DE.
+The MuliOS README states that older versions can reach end of support sooner than newer builds. Major architecture changes cannot be applied safely to older versions. Examples include the move from per-profile kernels to one universal kernel and the move from KDE Plasma to Essential DE, MuliOS's fork of COSMIC.
 
 ## Enforcement
 
