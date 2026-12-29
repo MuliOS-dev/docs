@@ -1,96 +1,96 @@
 # Update an installed system
 
-MuliOS uses three update paths. They do different jobs.
+MuliOS uses a hybrid update model with four independent layers. One layer does not block the others.
 
-| Path | Command or tool | What it updates |
+| Layer | Command or source | What it updates |
 | --- | --- | --- |
-| File merge | `sudo mupdate update` | MuliOS-owned files under `profile/airootfs` |
-| Package updates | `sudo pacman -Syu` or Settings System Update | Kernel, applications, libraries, and firmware |
-| Runtime profiles | `sudo mulios-profile apply <profile>` | Validated runtime settings and optional packages |
+| MuliOS System | `sudo mupdate update` | Releases and rolling system files from the MuliOS repository |
+| Essential Desktop | `sudo mupdate essential update` or Settings | Essential Desktop packages from GitHub Releases |
+| Applications | `sudo mupdate apps update` or pacman | Repository application packages |
+| AUR | User choice | Foreign packages installed by the user |
 
-## File updates with MUpdate
+## Check for updates
 
-Preview a merge without writing files:
+Run a read-only check first:
+
+```bash
+mupdate check
+mupdate status --json --online
+```
+
+`mupdate check` checks official MuliOS releases first, selects the release for the installed channel, reads target release metadata and produces a migration assessment. `mupdate status --online` shows the same information in status form. Settings uses `mupdate status --json --online` to display real state.
+
+## Apply a MuliOS system update
+
+Preview and apply:
 
 ```bash
 sudo mupdate update --dry-run
-```
-
-Apply a merge:
-
-```bash
 sudo mupdate update
 ```
 
-MUpdate compares local files with Git blob hashes from the MuliOS repository. It downloads only new or changed files. Each download is checked against the Git blob hash before installation.
+MUpdate first checks official releases at `MuliOS-dev/MuliOS/releases`. A stable system accepts only stable releases, a beta system accepts only beta releases, and a development system uses `main`. Stable and beta metadata are never mixed.
 
-Before MUpdate overwrites an existing file, it creates a ZIP backup under `/var/lib/mupdate/backups/`. The archive name includes a UTC timestamp and a short path hash. The archive stores the original file at the same relative path. The current MUpdate version does not delete files.
+If a newer applicable release exists, MUpdate validates the desktop transition, kernel transition, bootloader, initramfs tools, packages, Essential compatibility and System Policy Engine state. The assessment result is one of `safe`, `requires_intervention`, `cannot_safe` or `up_to_date`.
 
-MUpdate protects machine state, login configuration, live-only files, and user directories. See [Protected paths](../reference/paths.md) for the full list.
+- `safe`: MUpdate shows the plan and asks for confirmation. Major migrations also require backup confirmation.
+- `requires_intervention`: MUpdate lists the exact action before the migration can continue.
+- `cannot_safe`: MUpdate refuses the migration and explains why.
+- `up_to_date`: MUpdate uses rolling changes from the channel branch instead.
 
-MUpdate updates `/usr/local/bin/mupdate` last. When the updater itself changed, it restarts with the new version and continues.
+For a major migration, confirm that a backup exists with `--ack-backup` or answer the interactive prompt. The `-y` flag does not bypass backup confirmation. MUpdate lists what changes, what is preserved, known risks and required actions before it writes anything.
 
-Check the last sync:
+Personal files under `/home`, user accounts, SSH keys, network configuration and user-created files are preserved. `/etc` uses explicit ownership rules rather than blanket replacement. Machine state and protected paths are skipped.
 
-```bash
-mupdate status
-```
+If no newer release applies, MUpdate compares the channel branch with the installed system and applies changed files. It backs up changed files, creates a Btrfs snapshot when the root filesystem supports it, writes a journal, applies the plan and verifies the result. A failed verification restores files and keeps the journal for inspection.
 
-State files live in `/var/lib/mupdate/`: `version`, `tree`, `last-sync`, `backups/`, and `profiles/`. The log is `/var/log/mupdate.log`.
-
-### Options
-
-- `--dry-run` validates candidate files and reports changes without writing them.
-- `--safe` and `-s` list changes without applying them.
-- `--force` and `-f` overwrite a file when repository blob verification fails. Use this only after checking the source.
-- `-y` and `--yes` set non-interactive mode. The current script defaults to assuming yes.
-
-### Beta channel
-
-Beta updates use the `beta` branch of the MuliOS repository. They work only on systems whose `/etc/os-release` `VERSION_ID` matches `YY.MM.DD-beta` or `YY.MM.DD-beta.N`.
+MUpdate updates `/usr/local/bin/mupdate` last. A separate self-update is available when a GitHub release is published in `MuliOS-dev/update`:
 
 ```bash
-sudo mupdate update beta
+sudo mupdate self-update --dry-run
+sudo mupdate self-update
 ```
 
-Stable and development versions cannot use the beta channel. MUpdate exits with an error.
+Self-update checks that the newest release tag and line 5 of the canonical MuliOS script agree. It verifies checksums and signatures when present and restores the previous script when verification fails.
 
-## Package and kernel updates
+## Update Essential Desktop independently
 
-MUpdate is a file overlay. It does not install packages because `profile/packages.x86_64` contains both live ISO packages and installed-system packages. It also does not install a kernel because a package provides it.
-
-Update packages with pacman:
+Essential Desktop releases are published on GitHub Releases in `MuliOS-dev/Essential`. Each release has `essential-release.json`, Arch packages and optional signatures. Essential updates can be installed between MuliOS releases.
 
 ```bash
-sudo pacman -Syu
+mupdate essential check
+sudo mupdate essential update --dry-run
+sudo mupdate essential update
 ```
 
-Reboot after a kernel update, a driver update, or a core library update. The universal kernel packages are `linux-mulios`, `linux-mulios-headers`, and `linux-mulios-profiles`. The profiles package also updates `mulios-profile` and `mulios-benchmark`.
+MUpdate checks the manifest, `min_mulios_version` and `min_mupdate_version`, verifies every package checksum and signature when present, and installs the packages with `pacman -U`. A checksum failure stops before pacman runs. A system that does not meet the minimum versions cannot install the release.
 
-The local repository lives in the MuliOS repository under `profile/packages/` during ISO builds. Signed packages and the signed database are rebuilt with `scripts/refresh-local-repo.sh`. See [Packages and signing](../system/packages.md).
-
-## Profile packages with `mupdate profile`
-
-The update repository has a `profiles/` tree with ZIP archives for kernel and software profile bundles. `mupdate profile` lists ZIPs placed directly in `profiles/<name>/` and ignores nested folders such as `old/`.
+## Update applications and AUR
 
 ```bash
-sudo mupdate profile
-sudo mupdate profile gaming
+mupdate apps
+sudo mupdate apps update
 ```
 
-MUpdate verifies the archive against its Git blob hash and supports Git LFS pointers. It validates the ZIP and requires `sh/install.sh`. It runs `sh/install.sh` first and an optional `sh/packages.sh` second. Bundled Arch package files are optional in the current script. `sh/install.sh` must install kernel headers before the kernel image.
+Repository application packages are updated through pacman. AUR and foreign packages are listed for visibility only. MUpdate never removes, replaces or edits them. Update AUR packages yourself with your chosen AUR helper or pacman build tools.
 
-These profile ZIPs belong to the earlier per-profile kernel model. Runtime workload profiles are managed by `mulios-profile` and are not installed by `mupdate update`. Before moving between kernel profile ZIPs, return to the generic kernel first as described in the update repository README. Reboot after a profile installs a new kernel.
+## Runtime profiles
 
-MUpdate records the installed archive hash in `/var/lib/mupdate/profiles/<profile>.sha` and the time in `/var/lib/mupdate/profiles/last-install`. Stale game kernel headers are preserved under `/var/lib/mupdate/profile-conflicts/<timestamp>/`.
+Workload profiles are separate from system and desktop updates:
+
+```bash
+sudo mulios-profile apply <profile>
+```
+
+See [mulios-profile](../tools/mulios-profile.md).
 
 ## End of Support policy
 
-Older MuliOS versions can reach end of support sooner than newer builds. Major changes may need a new architecture that cannot be applied safely to older installs. The update repository maintains the unsupported version list in `EoS_Policy`. Read [End of Support policy](../policies/eos.md) before updating an old system.
+MUpdate fetches the unsupported version list from `MuliOS-dev/update/EoS_Policy`. An unsupported installation cannot run updates. MUpdate exits with code 2 and points to the reinstall steps. Read [End of Support policy](../policies/eos.md).
 
 ## Related pages
 
 - [MUpdate reference](../tools/mupdate.md)
 - [Recovery](recovery.md)
-- [Profile engine](../tools/mulios-profile.md)
+- [System Policy Engine](../system/policy-engine.md)
 - [End of Support policy](../policies/eos.md)

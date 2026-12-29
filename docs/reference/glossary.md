@@ -9,7 +9,7 @@
 | BTF | BPF Type Format. Linux 7.3.10 requires `CONFIG_DEBUG_INFO_BTF=y` for `CONFIG_SCHED_CLASS_EXT` |
 | Compiled floor | The MShield policy values compiled into the kernel. Boot parameters cannot lower them |
 | DKMS | Dynamic Kernel Module Support. Builds out-of-tree modules such as NVIDIA drivers against the running kernel |
-| Drift | A managed runtime key whose current value no longer matches `active.json` |
+| Drift | A managed runtime key whose current value no longer matches `active.json` or recorded policy state |
 | EEVDF | Earliest Eligible Virtual Deadline First, the Linux default CPU scheduler |
 | Effective scope | The MShield scope in force for the current boot after boot parameters apply |
 | EoS | End of Support. The policy and unsupported version list in `MuliOS-dev/update/EoS_Policy` |
@@ -18,7 +18,9 @@
 | greetd | Login manager daemon used with cosmic-greeter |
 | LSM | Linux Security Module framework |
 | Mosaic | MuliOS application suite in development |
-| MUpdate | Repository file merger and profile ZIP installer |
+| MUpdate | Hybrid update orchestrator for system releases, Essential releases, applications, rolling files, self-update, EoS and recovery |
+| System Policy Engine | The `mulios-policy` layer for hardware, workload, software bundle and Essential Desktop policies |
+| Hybrid update model | Four update layers: MuliOS system, Essential Desktop, applications and AUR |
 | MuliOS Profiles | The runtime workload profile system and `mulios-profile` CLI |
 | Profile | A named set of runtime settings, packages, services, and scheduler choice |
 | PTrace | Linux process tracing interface governed by MShield |

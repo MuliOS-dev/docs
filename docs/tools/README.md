@@ -5,7 +5,7 @@ MuliOS tools that users and maintainers run directly.
 | Page | Contents |
 | --- | --- |
 | [Installer](installer.md) | Native PySide6 installer, flow, disk modes, and logs |
-| [MUpdate](mupdate.md) | Direct file merge, profile ZIPs, backups, and beta channel |
+| [MUpdate](mupdate.md) | Hybrid updates, release discovery, migration assessment, self-update, EoS and recovery |
 | [mulios-profile](mulios-profile.md) | Runtime workload profile CLI |
 | [mulios-benchmark](benchmark.md) | Repeated comparison runs and reports |
 | [Settings](settings.md) | MuliOS pages in Settings |

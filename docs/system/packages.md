@@ -10,6 +10,8 @@ Current package names in the directory:
 
 - `cosmic-settings`
 - `essential-de`
+- `essential-desktop`
+- `mulios-profiles`
 - `vitrine`
 - `linux-mulios`
 - `linux-mulios-headers`
@@ -76,16 +78,22 @@ Pacman trust depends on the keyring and `SigLevel` configuration on the target s
 
 The distribution packages are built in their source repositories:
 
-- `cosmic-settings`, `essential-de`, and `vitrine` come from the Essential DE sources. Essential DE is MuliOS's fork of COSMIC.
+- `cosmic-settings`, `essential-de`, `essential-desktop`, `mulios-profiles`, and `vitrine` come from the Essential DE sources. Essential DE is MuliOS's fork of COSMIC.
 - `linux-mulios`, `linux-mulios-headers`, and `linux-mulios-profiles` come from the kernel repository.
 
 Copy built `.pkg.tar.zst` archives into `profile/packages/`, then run `scripts/refresh-local-repo.sh`. The ISO build uses the local repository through the rendered `file://` URL in `pacman.conf`.
 
 For kernel package details, see [Build the kernel](../development/build-kernel.md). For the ISO build, see [Build the Arch edition](../development/build-arch.md).
 
-## Update repository archives
+## Essential Desktop independent releases
 
-The separate `MuliOS-dev/update` repository holds profile ZIP archives under `profiles/<name>/` for `mupdate profile`. These ZIPs are stored with Git LFS and verified by Git blob hash. They are not part of the local pacman repository.
+Essential Desktop packages are distributed through GitHub Releases in `MuliOS-dev/Essential`. The release workflow builds `essential-de`, `essential-desktop`, `mulios-profiles` and `cosmic-settings` in an Arch container. The `essential-desktop` metapackage depends on the Essential packages and gives MUpdate one package to install and track.
+
+Each release contains the `.pkg.tar.zst` packages, `essential-release.json`, `SHA256SUMS` and optional `.sig` signatures. The manifest is schema version 1 with component `essential-desktop`. It records `version`, `min_mulios_version`, `min_mupdate_version`, and a package list with `name`, `filename`, `sha256` and optional `signature`. MUpdate installs the release with `mupdate essential update` through `pacman -U` after verifying the manifest and checksums.
+
+## Update repository
+
+The separate `MuliOS-dev/update` repository holds the release workflow, versioned JSON schemas, `EoS_Policy`, and legacy profile ZIP archives under `profiles/<name>/` for `mupdate profile`. Profile ZIPs are stored with Git LFS and verified by Git blob hash. They are not part of the local pacman repository.
 
 ## Related pages
 

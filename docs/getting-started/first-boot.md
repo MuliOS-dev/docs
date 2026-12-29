@@ -63,11 +63,14 @@ The list must contain `mshield`. Compiling MShield into the kernel is not enough
 
 ## Update package databases and packages
 
-MUpdate handles MuliOS-owned files. It does not install packages. After checking the system, update installed packages through pacman or the System Update page in Settings.
+MUpdate handles system updates, Essential Desktop releases, applications and rolling files. Check the state and update through MUpdate or the System Update page in Settings:
 
 ```bash
-sudo pacman -Syu
+mupdate check
+sudo mupdate update
 ```
+
+MUpdate uses pacman for package and kernel installation.
 
 Reboot after a kernel, driver, or core library update.
 

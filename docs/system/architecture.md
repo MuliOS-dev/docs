@@ -1,6 +1,17 @@
 # Architecture
 
-MuliOS is an Archiso profile and system layer on top of Arch Linux. It uses official Arch packages, a small local package repository built by MuliOS, and an overlay of scripts and configuration.
+MuliOS is an Archiso profile and system layer on top of Arch Linux. It uses official Arch packages, a small local package repository built by MuliOS, an overlay of scripts and configuration, and a hybrid update model.
+
+## Update layers
+
+| Layer | Model | Owner |
+| --- | --- | --- |
+| MuliOS System | Controlled releases | Kernel, drivers, system libraries, bootloader, core utilities |
+| Essential Desktop | Independent releases | Desktop packages from `MuliOS-dev/Essential` GitHub Releases |
+| Applications | Rolling | Repository application packages |
+| AUR | User-controlled | User-installed foreign packages |
+
+MUpdate coordinates all four layers. It uses pacman for package changes and never modifies AUR packages.
 
 ## Layers
 
@@ -8,7 +19,7 @@ MuliOS is an Archiso profile and system layer on top of Arch Linux. It uses offi
 Arch Linux repositories
         |
         v
-MuliOS local packages (cosmic-settings, essential-de, vitrine, linux-mulios*)
+MuliOS local packages (cosmic-settings, essential-de, essential-desktop, vitrine, linux-mulios*)
         |
         v
 Archiso profile (profiledef.sh, packages.x86_64, pacman.conf.in, airootfs/)
@@ -28,6 +39,7 @@ The local repository holds these package names:
 
 - `cosmic-settings`: Essential DE Settings, MuliOS's fork of COSMIC Settings, with MuliOS pages and defaults.
 - `essential-de`: MuliOS icons, wallpapers, panel and dock defaults, theme overrides, and service setup.
+- `essential-desktop`: metapackage that depends on `essential-de`, `cosmic-settings` and `mulios-profiles`. Essential Desktop releases can install it between MuliOS system releases.
 - `vitrine`: MuliOS application store package.
 - `linux-mulios`: universal MuliOS kernel and modules.
 - `linux-mulios-headers`: matching build tree, headers, and `Module.symvers`.
@@ -60,7 +72,9 @@ profile/airootfs/etc/foo       -> /etc/foo
 profile/airootfs/usr/bin/foo   -> /usr/bin/foo
 ```
 
-The overlay provides the installer, MUpdate, MuliOS session helpers, polkit rules, service enablement links, desktop defaults, portals, Fastfetch configuration, and welcome and credits launchers. The installer copies the live system to the target and removes live-only tools and files.
+The overlay provides the installer, MUpdate, the System Policy Engine, MuliOS session helpers, polkit rules, service enablement links, desktop defaults, portals, Fastfetch configuration, and welcome and credits launchers. The installer copies the live system to the target and removes live-only tools and files.
+
+`profile/release.json` is the checked-in release metadata used by MUpdate when it assesses a release migration. An immutable copy also lives at each release tag. It declares the target kernel, minimum MUpdate and Essential versions, supported architectures, filesystems and desktop transitions.
 
 ## Desktop stack
 
@@ -76,9 +90,15 @@ Workload profiles use one universal kernel. `mulios-profile` reads `/usr/share/m
 
 ## Update path
 
-MUpdate in `/usr/local/bin/mupdate` merges changed files from `profile/airootfs` in the MuliOS repository into an installed system. It compares Git blob hashes, downloads changed files, verifies each blob, backs up replaced files, and skips protected paths and live-only files. It does not install packages or manage runtime profile state. See [MUpdate](../tools/mupdate.md).
+MUpdate in `/usr/local/bin/mupdate` is the update orchestrator. It checks official MuliOS releases first, selects the release for the installed channel, reads target release metadata and produces a migration assessment. If a newer release applies, it evaluates desktop and kernel transitions, packages, bootloader, initramfs, Essential compatibility and System Policy Engine state. If no newer release applies, it uses rolling updates from the channel branch.
 
-Packages and kernels are updated by pacman. Profile ZIP bundles from the update repository use the older `mupdate profile` path.
+MUpdate verifies Git blob hashes, backs up replaced files, creates a Btrfs snapshot when possible, journals changes, verifies the result and rolls back files on failure. It uses pacman for kernel and package installation. It does not manage runtime profile state; `mulios-profile` owns that. Legacy profile ZIP bundles use the older `mupdate profile` path.
+
+Essential Desktop has its own release flow through `MuliOS-dev/Essential` GitHub Releases and `mupdate essential`. Applications use repository packages. AUR packages stay user-controlled. See [MUpdate](../tools/mupdate.md) and [System Policy Engine](policy-engine.md).
+
+## System Policy Engine
+
+The System Policy Engine is a Python package at `/usr/lib/mulios_policy/` with the `/usr/local/bin/mulios-policy` CLI. It covers hardware and kernel policies, workload profile orchestration, software bundles and Essential Desktop integration. It detects hardware, builds versioned plans, validates constraints, applies changes, verifies read-back, keeps journals, detects drift and supports rollback. MUpdate checks its compatibility before a release migration. See [System Policy Engine](policy-engine.md).
 
 ## Security boundaries
 

@@ -27,9 +27,23 @@ Also test with `tests/test_system_features.py` as described by the installer tes
 
 1. Install `desktop-file-utils` and `shellcheck`.
 2. Run `bash -n` and `shellcheck` on `scripts/*.sh`, `profile/airootfs/usr/local/bin/mupdate`, and `profile/airootfs/opt/mulios-installer/mupdate`.
-3. Run `python -m compileall` on installer and changelog Python sources.
-4. Run `python3 scripts/check-markdown-links.py .`.
-5. Run `bash scripts/test.sh`.
+3. Run `python -m compileall` on installer, changelog and policy engine Python sources.
+4. Run `tests/test_system_policy.py` with `PYTHONPATH=profile/airootfs/usr/lib`.
+5. Run `bash scripts/test-mupdate.sh` for discovery, migration assessment, channel isolation, EoS enforcement, self-update, Essential checksum failure and rollback.
+6. Run `python3 scripts/check-markdown-links.py .`.
+7. Run `bash scripts/test.sh`.
+
+## Essential repository checks
+
+From the Essential repository:
+
+```bash
+cargo check -p cosmic-settings --manifest-path build/cosmic-settings-src/Cargo.toml
+cargo test -p cosmic-settings mupdate::tests
+python3 scripts/generate-release-manifest.py --help
+```
+
+Validate `packaging/cosmic-settings/essential-settings.patch` against a clean checkout of the pinned `cosmic-settings` commit. Build packages as a normal user with `scripts/build-packages.sh`.
 
 ## Kernel repository checks
 
@@ -98,7 +112,8 @@ For an ISO build, boot in QEMU with UEFI and BIOS modes. Check:
 - Installer erase-disk and dual-boot layouts.
 - Installed system boot to cosmic-greeter, login to Essential DE, logout, and reboot.
 - User settings persistence, services, portals, and software rendering fallback.
-- MUpdate dry run and apply.
+- MUpdate check, dry run, apply, migration assessment outcomes, self-update, EoS block and rollback.
+- Essential Desktop release install and checksum failure.
 - `mulios-profile` apply, status, doctor, reset, and recovery.
 - MShield active list and boot logs.
 

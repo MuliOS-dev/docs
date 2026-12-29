@@ -11,7 +11,9 @@ Important file and directory locations for MuliOS.
 | `profile/pacman.conf.in` | Pacman template |
 | `profile/packages/` | Local signed package repository |
 | `profile/version` | Current version string |
+| `profile/release.json` | Release migration metadata read by MUpdate |
 | `profile/airootfs/` | Overlay source |
+| `tests/test_system_policy.py` | System Policy Engine tests |
 | `scripts/build.sh` | ISO build script |
 | `scripts/refresh-local-repo.sh` | Repository refresh and signing |
 | `scripts/test.sh` | Static checks and cleanup |
@@ -46,6 +48,10 @@ Important file and directory locations for MuliOS.
 | `/usr/share/gamemode/gamemode.ini` | GameMode hook configuration |
 | `/usr/lib/mulios/gamemode-hook` | GameMode hook wrapper |
 | `/usr/local/bin/mupdate` | MUpdate script |
+| `/usr/lib/mulios_policy/` | System Policy Engine Python package |
+| `/usr/local/bin/mulios-policy` | System Policy Engine CLI |
+| `/usr/share/mulios-policy/` | Policy domain data files |
+| `/var/lib/mulios-policy/` | Policy Engine state, requested values and journals |
 | `/opt/mulios-installer/` | Installer on live ISO |
 | `/opt/mulios-changelog/` | Welcome and changelog app |
 | `/opt/credits/` | Credits app |
@@ -79,8 +85,15 @@ Important file and directory locations for MuliOS.
 | `/var/lib/mupdate/version` | Last synced repository version |
 | `/var/lib/mupdate/tree` | Last synced tree SHA |
 | `/var/lib/mupdate/last-sync` | Last sync time |
-| `/var/lib/mupdate/backups/` | Backup ZIPs |
-| `/var/lib/mupdate/profiles/` | Profile archive hash and install time |
+| `/var/lib/mupdate/assessment.json` | Last release assessment |
+| `/var/lib/mupdate/policy-check.json` | Cached online EoS policy check |
+| `/var/lib/mupdate/backups/` | File backup archives |
+| `/var/lib/mupdate/snapshots/` | Btrfs snapshots from release migrations |
+| `/var/lib/mupdate/journals/` | Per-update file journals |
+| `/var/lib/mupdate/history.jsonl` | Update history |
+| `/var/lib/mupdate/last-backup` | Time of the last backup |
+| `/var/lib/mupdate/last-error` | Last recorded error |
+| `/var/lib/mupdate/profiles/` | Legacy profile archive hash and install time |
 | `/var/lib/mupdate/profile-conflicts/` | Preserved stale game kernel headers |
 | `/var/lib/mupdate/mupdate.lock` | Lock file |
 | `/var/log/mupdate.log` | MUpdate log |
@@ -102,7 +115,9 @@ Paths MUpdate never writes:
 /etc/adjtime
 /etc/fstab
 /etc/crypttab
+/etc/os-release
 /etc/ssh/
+/etc/greetd/config.toml
 /etc/greetd/cosmic-greeter.toml
 /etc/sudoers.d/mulios-installer
 /etc/systemd/system/
@@ -126,8 +141,19 @@ Paths MUpdate never writes:
 
 MUpdate skips files outside `profile/airootfs/`. New files default to non-executable permissions unless placed in a known executable directory. Existing permissions are preserved.
 
+## Policy Engine state
+
+| Path | Role |
+| --- | --- |
+| `/var/lib/mulios-policy/requested.json` | Requested profile, workload and bundle state |
+| `/var/lib/mulios-policy/state.json` | Managed values, active plan and last apply time |
+| `/var/lib/mulios-policy/journals/` | Policy apply journals |
+| `/etc/sysctl.d/90-mulios-policy.conf` | Managed policy sysctl file |
+| `/etc/mulios/desktop` | Essential Desktop integration marker |
+
 ## Related pages
 
 - [MUpdate](../tools/mupdate.md)
+- [System Policy Engine](../system/policy-engine.md)
 - [Profiles](../system/profiles.md)
 - [Recovery](../getting-started/recovery.md)

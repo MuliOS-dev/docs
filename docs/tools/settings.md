@@ -23,15 +23,47 @@ The latest release notes mark the C++/QML Settings build `UNTESTED` in that rele
 Essential DE is MuliOS's fork of COSMIC. Its `cosmic-settings` package keeps the COSMIC Settings pages and adds:
 
 - System Update, backed by MUpdate.
-- MuliOS Profiles.
+- MuliOS Profiles, with compact profile selector and Overview and Advanced tabs.
 - System Information.
 - MuliOS Information.
 
 The binary name `cosmic-settings` and app ID `com.system76.CosmicSettings` stay the same as stock COSMIC for session compatibility.
 
+### System Update page
+
+The page runs `mupdate status --json --online` and shows real backend state:
+
+- Installed and latest MUpdate version, update availability, and release consistency with the canonical script.
+- Installed MuliOS version, release channel, latest release, latest applicable release, system update availability and eligibility.
+- Migration assessment: outcome, target version, migration type, desktop and kernel transitions, reasons, required actions, changes, preserved data, risks and release metadata source.
+- Essential Desktop installed and available versions, compatibility and update state.
+- Application update count and list, plus AUR package count and read-only status.
+- Last sync, update history, backup method, backup directory, snapshots, recovery limits and journals.
+- Log file, last error, recent log lines and current errors.
+- System Policy Engine state when `mulios-policy` is installed.
+- End of Support state, policy source, last check time, policy URL and unsupported list.
+
+The update button stays disabled when MUpdate blocks the update, when the migration assessment is not `safe`, when eligibility is unknown, or when a required backup is not confirmed. For a major migration, the page shows a backup confirmation control. The button runs `pkexec /usr/local/bin/mupdate update -y [--ack-backup]` and streams output into the page.
+
+### MuliOS Profiles page
+
+The page uses the real `mulios-profile` command through the shared backend. Profiles appear as compact buttons in rows, and details are split into Overview and Advanced tabs to reduce scrolling. Overview shows the profile description, settings, packages, services, scheduler and warnings. Advanced shows optional groups, unavailable keys, conflicts and runtime differences. Dry run and apply call the real backend and show the output.
+
+### MuliOS Information page
+
+The page shows OS release information, MuliOS version, current branch, contributors and affiliated third party projects. Contributor roles are:
+
+- `jxstaboy`: Lead, Main Developer.
+- `nevskydev`: Head Developer, Manager.
+- Other existing developers: Developers.
+- `AntekTECH`: Helper and Translator.
+- `benu0001`: Developer.
+
+The Affiliated Third Party Projects section lists LionOS with a Website button that opens https://lionosdev.github.io/lionos/.
+
 ## Backend behavior
 
-Settings does not keep a separate policy store. Profile actions call `mulios-profile`, updates call `mupdate`, and kernel customisation uses the builder recipe and Kconfig helper. This keeps CLI and Settings behavior aligned.
+Settings does not keep a separate policy store or fake state. The System Update page calls `mupdate status --json --online` and `mupdate update`. The Profiles page calls `mulios-profile`, and kernel customisation uses the builder recipe and Kconfig helper. This keeps CLI and Settings behavior aligned.
 
 Applying a profile or starting an update from Settings requires privilege escalation. The Settings backend calls the CLI tools instead of writing sysctl or system files directly.
 

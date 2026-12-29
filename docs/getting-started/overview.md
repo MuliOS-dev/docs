@@ -9,7 +9,8 @@ The current documentation covers the Arch edition. The installed system uses `pa
 | Component | Where it lives | What it does |
 | --- | --- | --- |
 | Installer | `/opt/mulios-installer` on the live ISO | Partitions a disk, copies the live system, creates the user, and sets up GRUB |
-| MUpdate | `/usr/local/bin/mupdate` | Merges changed files from the MuliOS repository into an installed system |
+| MUpdate | `/usr/local/bin/mupdate` | Coordinates system releases, Essential releases, applications and rolling files |
+| System Policy Engine | `/usr/local/bin/mulios-policy` | Plans, validates, applies and verifies system policy domains |
 | MuliOS Profiles | `/usr/bin/mulios-profile` | Applies validated runtime settings for a workload profile |
 | MuliOS Benchmark | `/usr/bin/mulios-benchmark` | Compares profile settings with repeated runs |
 | Kernel | `linux-mulios`, `linux-mulios-headers`, `linux-mulios-profiles` | Shared Linux 7.3.10 kernel, headers, and profile tooling |
@@ -36,11 +37,13 @@ Profiles can also declare repository packages, manual AUR packages, system servi
 
 ## Update model
 
-`mupdate update` compares `profile/airootfs` in the MuliOS repository with the installed filesystem and merges changed files. It protects machine state, creates backups, and never deletes files. It does not install packages. Package and kernel updates use `pacman` or the package workflow.
+MuliOS uses four update layers: MuliOS system releases, independent Essential Desktop releases, rolling application packages, and user-controlled AUR packages. MUpdate coordinates all four layers and uses pacman for package and kernel installation. Release migration checks cover desktop and kernel transitions, packages, bootloader, initramfs, Essential compatibility and System Policy Engine state.
 
-The separate `mupdate profile` command installs profile ZIP archives from the update repository. Those archives are kernel and software bundles for the older per-profile model. They are not the runtime workload profiles managed by `mulios-profile`.
+When no newer release applies, MUpdate compares `profile/airootfs` in the MuliOS repository with the installed filesystem and merges changed files. It protects machine state, creates backups, journals changes, and never deletes files on merge.
 
-The update repository also holds the [End of Support policy](../policies/eos.md).
+The separate `mupdate profile` command installs legacy profile ZIP archives from the update repository. Those archives are kernel and software bundles for the older per-profile model. They are not the runtime workload profiles managed by `mulios-profile`.
+
+The update repository also holds the [End of Support policy](../policies/eos.md), which MUpdate enforces.
 
 ## Next steps
 

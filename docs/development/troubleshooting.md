@@ -114,13 +114,44 @@ Portal configuration is in `/etc/xdg/xdg-desktop-portal/portals.conf`. Do not ad
 
 ## MUpdate problems
 
-- Run `sudo mupdate update --dry-run` first.
-- Check `/var/log/mupdate.log`.
-- Check that `/etc/os-release` has `ID=mulios` and `ID_LIKE` contains `arch`.
+- Run `mupdate check` and `mupdate status --json --online` to read the real discovery and assessment state.
+- Run `sudo mupdate update --dry-run` before applying an update.
+- Check `/var/log/mupdate.log` and `/var/lib/mupdate/last-error`.
+- Check that `/etc/os-release` has `ID=mulios`, `ID_LIKE` contains `arch`, and `VERSION_ID` matches the installed channel.
 - Check that another MUpdate process does not hold `/var/lib/mupdate/mupdate.lock`.
-- A failed blob verification skips the file by default. Do not use `--force` until you check the source file.
+- A `requires_intervention` result lists the exact action. Fix it before retrying.
+- A `cannot_safe` result is a block, not a warning. Do not force an unsupported desktop or kernel migration.
+- A major migration needs backup confirmation through `--ack-backup` or the interactive prompt. `-y` does not confirm a backup.
 - If backup creation fails, MUpdate refuses to overwrite the file. Check free space and permissions under `/var/lib/mupdate/backups/`.
-- Restore overwritten files from the ZIP backups as described in [Recovery](../getting-started/recovery.md).
+- A failed blob verification skips the file by default. Do not use `--force` until you check the source file.
+- If verification fails after apply, MUpdate restores files and keeps the journal with errors in `/var/lib/mupdate/journals/`. Inspect it and run `sudo mupdate rollback <journal-id>` if needed.
+- A Btrfs snapshot does not roll back `/boot`, EFI, firmware or bootloader state. Follow [Recovery](../getting-started/recovery.md) for those parts.
+
+### End of Support block
+
+MUpdate exits with code 2 and prints `END OF SUPPORT` when the remote policy lists the installed version. Check `/var/lib/mupdate/policy-check.json`. Do not edit the list. Follow the reinstall steps in [End of Support policy](../policies/eos.md). If the policy cannot be fetched and no valid cache exists, updates stay blocked until MUpdate can verify it.
+
+### Self-update blocked
+
+`mupdate self-update` reports inconsistent metadata when the latest `MuliOS-dev/update` release and line 5 of the canonical MuliOS script disagree. Publish matching release metadata or install a matching published asset. Do not copy or edit the script by hand to bypass the check. If no published update release exists yet, `mupdate update` warns and continues while `mupdate self-update` fails.
+
+### Essential Desktop update fails
+
+The Essential release must include `essential-release.json` and every listed package. MUpdate refuses the update when the manifest is invalid, the installed MuliOS or MUpdate version is below the minimum, an asset is missing, a checksum fails or a signature check fails. Check `mupdate essential check`. The package install runs through `pacman -U`; inspect pacman output for dependency or keyring errors.
+
+## System Policy Engine problems
+
+```bash
+mulios-policy status --json
+mulios-policy drift --json
+mulios-policy compat --target <release> --json
+```
+
+- `drift` lists managed values that no longer match recorded state. Apply or migrate the domain again.
+- A blocked plan reports unsupported sysctl keys, governors or packages in `warnings` and `skipped`.
+- A failed read-back verification restores changed sysctl keys, governors and files. Installed packages stay installed; remove them explicitly with pacman.
+- Inspect journals with `mulios-policy journal --json`. Use `sudo mulios-policy rollback <journal-id> --yes` to restore a completed journal.
+- MUpdate blocks a release migration when `compat` returns `cannot_safe` and asks for action when it returns `requires_intervention`.
 
 ## Profile problems
 

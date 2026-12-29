@@ -18,18 +18,26 @@ No. MuliOS builds one universal kernel. Profiles apply runtime settings, optiona
 
 ## How do I update MuliOS?
 
-Use both paths:
+Use MUpdate:
 
 ```bash
+mupdate check
 sudo mupdate update
-sudo pacman -Syu
 ```
 
-MUpdate merges MuliOS-owned files. Pacman updates packages and the kernel. Reboot after a kernel, driver, or core library update.
+MUpdate checks official releases first, assesses the migration, and then updates system packages and files or falls back to rolling branch changes. It uses pacman for package and kernel installation. Reboot after a kernel, driver, or core library update.
+
+Essential Desktop updates are separate:
+
+```bash
+sudo mupdate essential update
+```
+
+Applications use `sudo mupdate apps update` or pacman. AUR packages stay user-controlled.
 
 ## Does MUpdate install packages or kernels?
 
-No. MUpdate is a file overlay. It does not install packages because `profile/packages.x86_64` includes live ISO packages as well as installed-system packages. Kernel updates come from packages.
+Yes, through pacman. MUpdate validates release metadata and migration compatibility before a release update. For rolling updates it merges MuliOS-owned files only. It never removes, replaces or changes AUR packages.
 
 ## What does `mupdate profile` do?
 
@@ -83,11 +91,11 @@ mulios-profile doctor
 
 ## Why does `mupdate update beta` fail?
 
-Beta updates work only on systems whose version ends in `-beta` or `-beta.N`. Stable and development builds cannot use the beta channel.
+Beta updates work only on systems whose version ends in `-beta` or `-beta.N`. Stable and development builds cannot use the beta channel. MUpdate selects the beta branch automatically for beta versions and refuses a mismatch between the version suffix and the selected branch.
 
 ## Why is my old MuliOS version unsupported?
 
-Older versions can reach end of support sooner because major architecture changes cannot be applied safely to them. Check the list in the [End of Support policy](../policies/eos.md).
+Older versions can reach end of support sooner because major architecture changes cannot be applied safely to them. MUpdate enforces the unsupported version list from `MuliOS-dev/update/EoS_Policy`. An unsupported system cannot run updates and gets exit code 2 with an explanation. Check the [End of Support policy](../policies/eos.md).
 
 ## Can I install offline?
 

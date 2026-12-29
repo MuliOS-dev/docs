@@ -20,7 +20,7 @@ This repository holds the documentation for MuliOS, its Arch-based edition, rela
 | [Overview](docs/getting-started/overview.md) | What MuliOS is, current baseline, and main components |
 | [Installation](docs/getting-started/install.md) | Download the ISO, boot it, and run the installer |
 | [First boot](docs/getting-started/first-boot.md) | Login, profile service, first sync, and checks |
-| [Updates](docs/getting-started/updates.md) | MUpdate, packages, kernel updates, and channels |
+| [Updates](docs/getting-started/updates.md) | Hybrid update layers, release checks, migration, Essential releases and channels |
 | [Recovery](docs/getting-started/recovery.md) | Backups, profile rollback, and kernel recovery |
 
 ### System
@@ -31,6 +31,7 @@ This repository holds the documentation for MuliOS, its Arch-based edition, rela
 | [Desktop](docs/system/desktop.md) | Essential DE (COSMIC fork), login, portals, and services |
 | [Kernel](docs/system/kernel.md) | Linux 7.3.10-MULIOS, packages, configuration, and limits |
 | [Profiles](docs/system/profiles.md) | Workload profiles, schema, packages, schedulers, and state |
+| [System Policy Engine](docs/system/policy-engine.md) | Policy domains, plans, verification, journals, drift and rollback |
 | [Security](docs/system/security.md) | MShield, LSM order, privacy settings, and security limits |
 | [Packages and signing](docs/system/packages.md) | Local repository, package build output, and signing key |
 
@@ -39,10 +40,10 @@ This repository holds the documentation for MuliOS, its Arch-based edition, rela
 | Page | Contents |
 | --- | --- |
 | [Installer](docs/tools/installer.md) | Native PySide6 installer, disk modes, and logs |
-| [MUpdate](docs/tools/mupdate.md) | Direct repository merge, profiles, backups, and beta channel |
+| [MUpdate](docs/tools/mupdate.md) | Update orchestrator: discovery, migration assessment, self-update, EoS and recovery |
 | [mulios-profile](docs/tools/mulios-profile.md) | CLI for runtime workload profiles |
 | [mulios-benchmark](docs/tools/benchmark.md) | Repeated comparison runs and report fields |
-| [Settings](docs/tools/settings.md) | MuliOS pages in Settings |
+| [Settings](docs/tools/settings.md) | System Update, Profiles, Information and contributor pages |
 | [Task Manager](docs/tools/task-manager.md) | Metrics, GPU pages, and privileged mode |
 | [Other applications](docs/tools/other-apps.md) | Welcome, Credits, Fastfetch, Vitrine, and Mosaic |
 
@@ -95,7 +96,8 @@ This repository holds the documentation for MuliOS, its Arch-based edition, rela
 | [MuliOS](https://github.com/MuliOS-dev/MuliOS) | Arch-based distribution, Archiso profile, installer, MUpdate, desktop packaging |
 | [kernel](https://github.com/MuliOS-dev/kernel) | Linux kernel packaging, configuration, MShield snapshot, profile engine, benchmark |
 | [MShield](https://github.com/MuliOS-dev/MShield) | Experimental ptrace control Linux Security Module |
-| [update](https://github.com/MuliOS-dev/update) | Profile package archives and the EoS policy file |
+| [update](https://github.com/MuliOS-dev/update) | MUpdate releases and schemas, EoS policy file, and legacy profile archives |
+| [Essential](https://github.com/MuliOS-dev/Essential) | Essential Desktop packages, Settings patch, release manifest and package workflow |
 | [mulios-settings](https://github.com/MuliOS-dev/mulios-settings) | Settings front end and MuliOS modules |
 | [Mosaic](https://github.com/MuliOS-dev/Mosaic) | Application suite in development |
 | [MuliOS-dev.github.io](https://github.com/MuliOS-dev/MuliOS-dev.github.io) | Public website |

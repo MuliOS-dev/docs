@@ -6,23 +6,47 @@ This page lists the main MuliOS command-line tools and their options.
 
 | Command | Purpose |
 | --- | --- |
-| `sudo mupdate update` | Merge changed files from `main` |
-| `sudo mupdate sync` | Alias for `update` |
-| `sudo mupdate update beta` | Merge from `beta` on a beta build |
-| `sudo mupdate profile` | List and choose a profile ZIP from the update repository |
-| `sudo mupdate profile <name>` | Install a named profile ZIP |
-| `mupdate status` | Show repository, branch, and last sync |
-| `mupdate --version` | Print version |
+| `sudo mupdate update` | Check releases, assess migration, update system or apply rolling branch changes |
+| `sudo mupdate sync [beta]` | Alias for `update` |
+| `mupdate check [--json]` | Run live discovery and show the proposed update |
+| `mupdate status [--json] [--online]` | Show local state; `--online` adds live discovery |
+| `sudo mupdate self-update [--dry-run]` | Update MUpdate from `MuliOS-dev/update` releases |
+| `mupdate essential check` | Check the latest Essential Desktop release |
+| `sudo mupdate essential update [--dry-run]` | Install an Essential Desktop release |
+| `mupdate apps` | Show application and AUR package state |
+| `sudo mupdate apps update [--dry-run]` | Update repository application packages |
+| `sudo mupdate rollback [journal-id] [-y]` | Restore backed-up files from a journal |
+| `sudo mupdate profile` | List and install legacy profile ZIP archives |
+| `sudo mupdate profile <name>` | Install a named legacy profile ZIP |
+| `mupdate --version` | Print the version from line 5 |
 | `mupdate --help` | Print help |
 
 | Option | Applies to | Effect |
 | --- | --- | --- |
-| `--dry-run` | `update` | Download and validate candidate files without writing |
+| `--dry-run` | `update`, `self-update`, `essential update`, `apps update` | Validate and show the plan without changing state |
 | `--safe`, `-s` | `update` | List changes without applying |
 | `--force`, `-f` | `update` | Overwrite a file when blob verification fails |
-| `-y`, `--yes` | `update` | Non-interactive mode |
+| `-y`, `--yes` | update and recovery commands | Non-interactive mode; does not confirm a backup |
+| `--ack-backup` | `update` | Confirm that a suitable backup exists for a major migration |
 
-Current overlay version: `a1.0.9`.
+Current version: `a1.1.0`.
+
+## mulios-policy
+
+| Command | Purpose |
+| --- | --- |
+| `mulios-policy status [--json]` | Show hardware, domains, drift and journals |
+| `mulios-policy hardware [--json]` | Show detected hardware and scheduler state |
+| `mulios-policy plan <domain> [options]` | Build and validate a plan without applying |
+| `mulios-policy apply <domain> [options]` | Validate, apply and verify a plan |
+| `mulios-policy verify [--json]` | Verify the active plan |
+| `mulios-policy drift [--json]` | List values that differ from recorded state |
+| `mulios-policy journal [--json]` | Show apply journals |
+| `mulios-policy rollback [journal-id] [--yes]` | Restore a journal |
+| `mulios-policy compat --target <release> [--json]` | Check compatibility for a migration |
+| `mulios-policy migrate --target <release> [--yes]` | Reconcile drift and reapply requested domains |
+
+Plan and apply domains: `hardware_kernel`, `workload_profiles`, `software_bundles` and `essential_desktop`. Options: `--profile NAME`, `--workload NAME`, `--bundle NAME`, `--integrate-essential`. Add `--dry-run` to preview apply. See [System Policy Engine](../system/policy-engine.md).
 
 ## mulios-profile
 

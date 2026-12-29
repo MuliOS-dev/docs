@@ -2,9 +2,28 @@
 
 Keep a backup of personal files before major updates. This page covers the recovery paths built into MUpdate, `mulios-profile`, and the kernel workflow.
 
-## Restore a file replaced by MUpdate
+## Restore file changes from MUpdate
 
-MUpdate creates a ZIP backup before it overwrites an existing file. List the backup directory:
+MUpdate creates a file backup before it overwrites an existing file and writes a journal for each update. List journals and backups:
+
+```bash
+ls -l /var/lib/mupdate/journals/
+ls -l /var/lib/mupdate/backups/
+ls -l /var/lib/mupdate/snapshots/
+```
+
+Restore file changes from a journal:
+
+```bash
+sudo mupdate rollback <journal-id>
+sudo mupdate rollback <journal-id> -y
+```
+
+Without an id, `mupdate rollback` uses the newest journal. Rollback restores files only. Packages, kernels, initramfs, `/boot`, EFI, firmware and bootloader state are not restored by file rollback. For a kernel update, reboot only after MUpdate verification passes, then select a known-good kernel in the boot menu if needed.
+
+Btrfs snapshots under `/var/lib/mupdate/snapshots/` are a recovery aid for the root filesystem. They do not include EFI, firmware, the bootloader or external state. Read the recovery limits in `mupdate status --json` and on the Settings System Update page.
+
+List backup archives:
 
 ```bash
 ls -l /var/lib/mupdate/backups/
