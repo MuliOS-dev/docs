@@ -27,7 +27,7 @@ Essential DE is MuliOS's fork of COSMIC. Its `cosmic-settings` package keeps the
 - System Information.
 - MuliOS Information.
 
-The binary name `cosmic-settings` and app ID `com.system76.CosmicSettings` stay the same as stock COSMIC for session compatibility.
+The binary name `cosmic-settings` and app ID `com.system76.CosmicSettings` stay the same as stock COSMIC for session compatibility. `Network & wireless` keeps the Wi-Fi and Wired entries visible with an unavailable or unplugged status when no matching adapter exists, so both pages stay reachable.
 
 ### System Update page
 

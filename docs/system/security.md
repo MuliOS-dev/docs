@@ -75,7 +75,7 @@ DAEF5597D2F235AF71C1E7F9506ED34B83A7B065
 MuliOS Signing Key <signing@mulios.dev>
 ```
 
-`scripts/refresh-local-repo.sh` signs `mulios.db` with `repo-add --sign --key`. Kernel, header, and profile package archives have detached `.sig` files. MUpdate verifies downloaded files against Git blob hashes from the MuliOS repository. It refuses to create a backup or overwrite a file when backup creation fails.
+`scripts/refresh-local-repo.sh` signs `mulios.db` with `repo-add --sign --key`. Kernel, header, profile and `cosmic-settings` package archives have detached `.sig` files. MUpdate verifies downloaded files against Git blob hashes from the MuliOS repository. It refuses to create a backup or overwrite a file when backup creation fails.
 
 ### MUpdate release trust
 

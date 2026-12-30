@@ -54,7 +54,7 @@ The refresh script is also called by `scripts/build.sh` before the ISO build. It
 - Detached signature files for the databases.
 - `mulios.db` and `mulios.files` entries expected by pacman.
 
-The current 7.3.10 kernel, header, and profiles archives also carry `.sig` files in the directory.
+The current `cosmic-settings 1:1.12.0-7`, 7.3.10 kernel, header, and profiles archives also carry `.sig` files in the directory.
 
 ## Inspect signatures
 
@@ -68,6 +68,8 @@ Verify a package or database signature:
 
 ```bash
 gpg --verify profile/packages/mulios.db.tar.zst.sig profile/packages/mulios.db.tar.zst
+gpg --verify profile/packages/cosmic-settings-1:1.12.0-7-x86_64.pkg.tar.zst.sig \
+  profile/packages/cosmic-settings-1:1.12.0-7-x86_64.pkg.tar.zst
 gpg --verify profile/packages/linux-mulios-7.3.10.arch1-1-x86_64.pkg.tar.zst.sig \
   profile/packages/linux-mulios-7.3.10.arch1-1-x86_64.pkg.tar.zst
 ```
